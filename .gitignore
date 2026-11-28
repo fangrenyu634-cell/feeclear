@@ -1,0 +1,13 @@
+# Private owner & operational notes
+站长操作与变现指南.md
+
+# Local deployment bundles & audit outputs
+dist/
+feeclear-upload.zip
+live-deployment-audit.json
+verification-evidence.json
+
+# OS & Node artifacts
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,29 @@
+{
+  "name": "feeclear",
+  "version": "2.2.0",
+  "description": "Privacy-first, multi-currency seller fee, two-stage FX conversion, bank payout, and reverse profit calculator for Etsy, Stripe, PayPal, Fiverr, and Gumroad.",
+  "private": false,
+  "license": "MIT",
+  "homepage": "https://feeclear.pages.dev/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fangrenyu634-cell/feeclear.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fangrenyu634-cell/feeclear/issues"
+  },
+  "scripts": {
+    "build": "node scripts/build-seo-pages.js",
+    "test": "node tests/run-verification.js"
+  },
+  "keywords": [
+    "etsy-fee-calculator",
+    "stripe-fee-calculator",
+    "paypal-fee-calculator",
+    "fiverr-calculator",
+    "gumroad-calculator",
+    "reverse-invoice-calculator",
+    "multi-currency",
+    "ecommerce-profit-calculator"
+  ]
+}

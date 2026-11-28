@@ -1,0 +1,42 @@
+name: Report Fee Schedule Update or Calculation Bug
+description: Report an official platform fee change, currency rule update, or calculation discrepancy.
+title: "[Fee Update / Bug]: "
+labels: ["triage"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Etsy (US / UK / Custom)
+        - Stripe (US / UK / Custom)
+        - PayPal (US / UK / Custom)
+        - Fiverr
+        - Gumroad
+        - Currency / FX Conversion
+        - UI / Translation / Other
+    validations:
+      required: true
+  - type: input
+    id: region_currency
+    attributes:
+      label: Seller Country & Currencies
+      description: e.g., UK seller, USD buyer payment -> GBP settlement -> GBP bank payout
+      placeholder: "GB · GBP -> GBP"
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: What changed or looks wrong?
+      description: Share the numbers you entered, what FeeClear showed, and what you expected (or the Share Link from the calculator).
+      placeholder: "Order price: ...\nExpected fee / payout: ...\nShare URL (optional): ..."
+    validations:
+      required: true
+  - type: input
+    id: official_source
+    attributes:
+      label: Official Pricing / Help Center URL (if reporting a fee update)
+      placeholder: "https://..."
+    validations:
+      required: false

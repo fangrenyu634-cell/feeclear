@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gumroad Creator Fee Calculator: Direct Link vs. 30% Discover (2026) — FeeClear</title>
+  <meta name="description" content="Compare Gumroad direct sales fees (10% + $0.50 or 5% + $0.50 over $20k/mo plus 2.9% + $0.30 card processing) against 30% all-in Gumroad Discover marketplace sales." />
+  <link rel="canonical" href="https://feeclear.pages.dev/en/gumroad-fee-calculator/" />
+  <link rel="alternate" hreflang="en" href="https://feeclear.pages.dev/en/gumroad-fee-calculator/" />
+  <link rel="alternate" hreflang="x-default" href="https://feeclear.pages.dev/en/gumroad-fee-calculator/" />
+  <meta property="og:title" content="Gumroad Creator Fee Calculator: Direct Link vs. 30% Discover (2026) — FeeClear" />
+  <meta property="og:description" content="Compare Gumroad direct sales fees (10% + $0.50 or 5% + $0.50 over $20k/mo plus 2.9% + $0.30 card processing) against 30% all-in Gumroad Discover marketplace sales." />
+  <meta property="og:url" content="https://feeclear.pages.dev/en/gumroad-fee-calculator/" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="../../index.html" class="brand">
+        <span class="brand-badge">$</span>
+        <span>FeeClear</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#calculator" data-i18n="navCalc">Calculator</a>
+          <a href="#methodology">Formula &amp; Example</a>
+          <a href="#all-calculators">All Calculators</a>
+          <a href="#faq" data-i18n="navFaq">FAQ</a>
+        </nav>
+
+        <div class="lang-wrap">
+          <label for="langSelect" class="sr-only">Language</label>
+          <select id="langSelect" class="lang-select">
+            <option value="en" selected>English</option>
+            <option value="zh">简体中文</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="ja">日本語</option>
+            <option value="pt">Português</option>
+          </select>
+        </div>
+      </div>
+
+      <nav class="mobile-quick-nav" aria-label="Mobile Quick Links">
+        <a href="#results-panel" data-i18n="navCalc">Calculator</a>
+        <a href="#methodology">Formula</a>
+        <a href="#all-calculators">Calculators</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="calculator">
+
+    <section class="hero">
+      <div class="pill" data-i18n="heroPill">Verified US &amp; UK Rules · Two-Stage FX · Split Payout vs. Profit</div>
+      <h1 id="page-heading">Gumroad Creator Fee &amp; Net Payout Calculator</h1>
+      <p id="page-subtitle">Compare Direct Link sales (10% + $0.50 or 5% ≥$20k/mo + card/PayPal processor fees) vs. 30% all-in Gumroad Discover sales.</p>
+    </section>
+
+    <!-- Rule Version Compatibility Warning Banner -->
+    <div class="version-warn-banner" id="versionWarnBanner" role="alert"></div>
+
+    <!-- Share Snapshot Notice Banner -->
+    <div class="snapshot-banner" id="snapshotBanner" role="status">
+      <span id="snapshotBannerText">Viewing shared link snapshot.</span>
+      <button type="button" class="btn-apply-reverse" id="useLiveFxBtn" data-i18n="useLiveFxBtn">Switch to Live FX</button>
+    </div>
+
+    <!-- Accessible WAI-ARIA Platform Tabs -->
+    <div class="tabs" role="tablist" aria-label="Selling Platforms">
+      <button type="button" class="tab-btn" role="tab" id="tab-etsy" aria-selected="true" aria-controls="calc-workspace" data-platform="etsy">
+        <span class="dot" style="background:#f97316"></span> Etsy
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-fiverr" aria-selected="false" aria-controls="calc-workspace" data-platform="fiverr" tabindex="-1">
+        <span class="dot" style="background:#10b981"></span> Fiverr
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-stripe" aria-selected="false" aria-controls="calc-workspace" data-platform="stripe" tabindex="-1">
+        <span class="dot" style="background:#6366f1"></span> Stripe
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-paypal" aria-selected="false" aria-controls="calc-workspace" data-platform="paypal" tabindex="-1">
+        <span class="dot" style="background:#0ea5e9"></span> PayPal
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-gumroad" aria-selected="false" aria-controls="calc-workspace" data-platform="gumroad" tabindex="-1">
+        <span class="dot" style="background:#ec4899"></span> Gumroad
+      </button>
+    </div>
+
+    <!-- Region & Two-Stage Currency Pipeline Bar -->
+    <section class="config-bar" aria-label="Region and Currency Pipeline">
+      <div class="config-row">
+        <div class="config-controls">
+          <div class="ctrl-inline">
+            <label for="sellerCountry" data-i18n="sellerCountryLabel">Seller Country:</label>
+            <select id="sellerCountry" class="compact-select">
+              <option value="US" data-i18n="countryUS">US · United States (Verified)</option>
+              <option value="GB" data-i18n="countryGB">UK · United Kingdom (Verified)</option>
+              <option value="CUSTOM" data-i18n="countryCUSTOM">Other Country / Custom Rules</option>
+            </select>
+          </div>
+
+          <div class="ctrl-inline">
+            <label for="saleCurrency" data-i18n="saleCurrLabel">Sale Currency:</label>
+            <select id="saleCurrency" class="compact-select"></select>
+          </div>
+
+          <div class="ctrl-inline">
+            <label for="settlementCurrency" data-i18n="settleCurrLabel">Settlement Currency:</label>
+            <select id="settlementCurrency" class="compact-select"></select>
+          </div>
+
+          <button type="button" class="btn-icon" id="swapCurrenciesBtn" aria-label="Swap sale and payout currencies" title="Swap Sale &amp; Payout">⇄</button>
+
+          <div class="ctrl-inline">
+            <label for="payoutCurrency" data-i18n="payoutCurrLabel">Bank Payout Currency:</label>
+            <select id="payoutCurrency" class="compact-select"></select>
+          </div>
+        </div>
+
+        <div class="fx-meta">
+          <span class="fx-dot" id="fxDot"></span>
+          <span id="fxMetaText">Loading...</span>
+          <a id="fxAttributionLink" href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" style="display:none;font-size:0.76rem;">Rates by Exchange Rate API</a>
+          <button type="button" class="btn-reset" id="refreshFxBtn" data-i18n="syncBtn">↻ Sync FX</button>
+        </div>
+      </div>
+
+      <!-- Stage-1 Assumed FX Input (Shown only when Sale != Settlement on Fiverr/Gumroad/Custom) -->
+      <div class="config-row" id="stage1CustomWrap" style="display:none;padding-top:8px;border-top:1px dashed var(--border-soft);">
+        <div class="ctrl-inline">
+          <label for="stage1SpreadInput" data-i18n="stage1SpreadLabel">Stage-1 Platform FX (%):</label>
+          <input type="number" id="stage1SpreadInput" class="compact-input" value="2.0" min="0" max="30" step="0.1" />
+        </div>
+      </div>
+
+      <!-- Stage-2 Payout FX Controls (Shown ONLY when Settlement Currency != Bank Payout Currency) -->
+      <div class="config-row" id="stage2FxRow" style="display:none;padding-top:8px;border-top:1px dashed var(--border-soft);">
+        <div class="config-controls">
+          <div class="ctrl-inline">
+            <label for="payoutFxModeSelect" data-i18n="stage2ModeLabel">Payout FX Mode:</label>
+            <select id="payoutFxModeSelect" class="compact-select">
+              <option value="spread_fee" data-i18n="stage2SpreadMode">Spread % + Fixed Fee</option>
+              <option value="custom_rate" data-i18n="stage2CustomRateMode">Custom Executed Rate</option>
+            </select>
+          </div>
+
+          <div class="ctrl-inline" id="fxExtSpreadWrap">
+            <label for="extSpreadInput" data-i18n="extSpreadLabel">Payout FX Spread (%):</label>
+            <input type="number" id="extSpreadInput" class="compact-input" value="1.5" min="0" max="30" step="0.1" />
+          </div>
+
+          <div class="ctrl-inline" id="fxCustomRateWrap" style="display:none;">
+            <label for="customRateInput" data-i18n="execRateLabel">Executed Rate:</label>
+            <input type="number" id="customRateInput" class="compact-input" value="6.66" min="0.0001" step="0.0001" style="width:112px;" />
+          </div>
+
+          <div class="ctrl-inline" id="fxExtFixedWrap">
+            <label for="extFixedInput"><span data-i18n="extFixedLabel">Fixed FX Fee:</span> (<span class="payout-sym">$</span>)</label>
+            <input type="number" id="extFixedInput" class="compact-input" value="0" min="0" step="0.01" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Quick Jump Bar -->
+    <div class="mobile-result-jump">
+      <strong id="mobileQuickProfit">Profit: $0.00</strong>
+      <a href="#results-panel" data-i18n="jumpToResult">Jump to Results ↓</a>
+    </div>
+
+    <!-- Main Two-Column Calculator -->
+    <div class="calc-grid" id="calc-workspace">
+      <!-- Left: Order, Fee Rules & Operating Costs -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" data-i18n="inputCardTitle">Order &amp; Fee Rule Settings</span>
+          <div class="header-actions">
+            <span class="rate-tag" id="rate-badge">US: 6.5% + 3% + $0.25</span>
+            <button type="button" class="btn-reset" id="resetTabBtn" data-i18n="resetTabBtn">Reset Tab</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="salePrice">
+            <span data-i18n="salePriceLabel">Item / Invoice Price</span>
+            <span class="label-hint sale-curr-code">USD</span>
+          </label>
+          <div class="input-wrap has-prefix">
+            <span class="prefix curr-sym">$</span>
+            <input type="number" id="salePrice" value="45" min="0" step="0.01" />
+          </div>
+          <div class="quick-amounts" id="quickChipsWrap"></div>
+          <button type="button" class="convert-values-btn" id="convertAmountsBtn" data-i18n="convertAmountsBtn" style="display:none;">Convert entered numbers by current FX rate</button>
+        </div>
+
+        <div class="field-row" id="shippingGroupWrap">
+          <div class="field-group">
+            <label class="field-label" for="shippingCharged">
+              <span data-i18n="shipCharged">Shipping Charged to Buyer</span>
+              <span class="label-hint sale-curr-code">USD</span>
+            </label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix curr-sym">$</span>
+              <input type="number" id="shippingCharged" value="5" min="0" step="0.01" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="buyerTaxCollected">
+              <span data-i18n="buyerTaxLabel">Buyer Tax Collected</span>
+              <span class="label-hint sale-curr-code">USD</span>
+            </label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix curr-sym">$</span>
+              <input type="number" id="buyerTaxCollected" value="0" min="0" step="0.01" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="discountPct">
+            <span data-i18n="discountLabel">Discount Offered (%)</span>
+          </label>
+          <div class="input-wrap has-suffix">
+            <input type="number" id="discountPct" value="0" min="0" max="99.99" step="0.1" />
+            <span class="suffix">%</span>
+          </div>
+        </div>
+
+        <div id="platformOptionsContainer"></div>
+
+        <!-- Custom Country / Custom Rules Panel -->
+        <details class="fold-panel" id="customRulesFold" style="display:none;">
+          <summary data-i18n="customFoldTitle">Custom Fee Schedule (For uncovered countries)</summary>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="custPlatPct" data-i18n="custPlatPct">Platform Fee (%)</label>
+              <input type="number" id="custPlatPct" value="10" min="0" step="0.01" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="custPlatFix"><span data-i18n="custPlatFix">Platform Fixed</span> (<span class="sale-curr-code">USD</span>)</label>
+              <input type="number" id="custPlatFix" value="0.30" min="0" step="0.01" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="custPayPct" data-i18n="custPayPct">Payment Processing (%)</label>
+              <input type="number" id="custPayPct" value="2.9" min="0" step="0.01" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="custPayFix"><span data-i18n="custPayFix">Payment Fixed</span> (<span class="sale-curr-code">USD</span>)</label>
+              <input type="number" id="custPayFix" value="0.30" min="0" step="0.01" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="custRegPct" data-i18n="custRegPct">Regulatory Fee (%)</label>
+              <input type="number" id="custRegPct" value="0" min="0" step="0.01" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="custCap" data-i18n="custCap">Platform Fee Cap (0=none)</label>
+              <input type="number" id="custCap" value="0" min="0" step="1" />
+            </div>
+          </div>
+        </details>
+
+        <!-- Seller Operating Costs -->
+        <details class="fold-panel" open>
+          <summary data-i18n="costsFoldTitle">Operating Costs (Paid separately — not deducted from bank deposit)</summary>
+          <div class="field-group">
+            <label class="field-label" for="costCurrMode" data-i18n="costCurrModeLabel">Cost Currency:</label>
+            <select id="costCurrMode" class="compact-select" style="width:100%;">
+              <option value="sale" data-i18n="costInSale">Entered in Sale Currency</option>
+              <option value="payout" data-i18n="costInPayout">Entered in Payout Currency</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="itemCost" data-i18n="itemCostLabel">Item / Material Cost</label>
+              <div class="input-wrap has-prefix">
+                <span class="prefix cost-sym">$</span>
+                <input type="number" id="itemCost" value="12" min="0" step="0.01" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="shippingCost" data-i18n="shipCost">Actual Shipping Paid</label>
+              <div class="input-wrap has-prefix">
+                <span class="prefix cost-sym">$</span>
+                <input type="number" id="shippingCost" value="4.5" min="0" step="0.01" />
+              </div>
+            </div>
+          </div>
+          <div class="field-group" style="margin-bottom:4px;">
+            <label class="field-label" for="adAcquisitionCost" data-i18n="adCostLabel">External Ad Spend / CPA</label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix cost-sym">$</span>
+              <input type="number" id="adAcquisitionCost" value="0" min="0" step="0.01" />
+            </div>
+          </div>
+        </details>
+
+        <div class="rule-source-note" id="ruleSourceNote"></div>
+      </div>
+
+      <!-- Right: 3-Stage Output, Breakdown, Reverse Solver & Inline Scenario Save -->
+      <div class="card" id="results-panel">
+        <div class="card-header">
+          <span class="card-title" data-i18n="outputCardTitle">3-Stage Payout &amp; Profit Breakdown</span>
+          <span class="rate-tag" id="effective-fee-tag">Effective Fee: 0%</span>
+        </div>
+
+        <div id="srLiveSummary" class="sr-only" aria-live="polite"></div>
+        <div class="warning-note" id="paypalWarningBox"></div>
+
+        <div class="tier-grid">
+          <div class="tier-box">
+            <div class="tier-label" data-i18n="tier1Label">1. Balance After Platform Fees</div>
+            <div class="tier-val" id="tier1Value">$0.00 USD</div>
+            <div class="tier-sub" data-i18n="tier1Sub">Revenue minus platform &amp; payment fees</div>
+          </div>
+          <div class="tier-box payout-tier">
+            <div class="tier-label" data-i18n="tier2Label">2. Estimated Bank Payout</div>
+            <div class="tier-val" id="tier2Value">¥0.00 CNY</div>
+            <div class="tier-sub" data-i18n="tier2Sub">Deposited to bank after withdrawal &amp; FX</div>
+          </div>
+        </div>
+
+        <div class="net-box" id="net-box">
+          <div class="net-main">
+            <div class="net-label" data-i18n="tier3Label">3. Estimated Order Profit (After Operating Costs)</div>
+            <div class="net-value" id="netProfitDisplay">¥0.00 CNY</div>
+            <div class="net-secondary" id="netSecondaryEquiv" style="display:none;"></div>
+          </div>
+          <div class="margin-pill" id="marginDisplay">0.0%</div>
+        </div>
+
+        <div class="decision-strip">
+          <div class="d-chip">
+            <span data-i18n="breakEvenLabel">Executable Min Sale Price</span>
+            <strong id="breakEvenDisplay">$0.00 USD</strong>
+            <small id="breakEvenSubNote" style="display:none;color:var(--text-muted);font-size:0.74rem;margin-top:2px;"></small>
+          </div>
+          <div class="d-chip">
+            <span data-i18n="maxDiscLabel">Max Safe Discount</span>
+            <strong id="maxDiscountDisplay">0.00%</strong>
+          </div>
+        </div>
+
+        <div class="loss-alert" id="lossAlertBox" role="alert"></div>
+
+        <div class="bar-wrap" id="barWrap">
+          <div class="bar-track">
+            <div class="bar-seg" id="bar-profit" style="background:var(--green); width:0%"></div>
+            <div class="bar-seg" id="bar-fees" style="background:var(--amber); width:0%"></div>
+            <div class="bar-seg" id="bar-costs" style="background:var(--slate-bar); width:0%"></div>
+          </div>
+          <div class="bar-legend">
+            <span class="legend-item"><span class="dot" style="background:var(--green)"></span> <span data-i18n="legProfit">Order Profit</span> (<span id="leg-profit">0%</span>)</span>
+            <span class="legend-item"><span class="dot" style="background:var(--amber)"></span> <span data-i18n="legFees">Fees &amp; FX</span> (<span id="leg-fees">0%</span>)</span>
+            <span class="legend-item"><span class="dot" style="background:var(--slate-bar)"></span> <span data-i18n="legCosts">Operating Costs</span> (<span id="leg-costs">0%</span>)</span>
+          </div>
+        </div>
+
+        <div class="breakdown" id="breakdown-list"></div>
+
+        <!-- Unified Reverse Target Solver -->
+        <div class="reverse-card">
+          <div class="reverse-title">
+            <span data-i18n="reverseTitle">Reverse Target Solver (Unified Engine)</span>
+          </div>
+          <div class="reverse-controls">
+            <div>
+              <label for="reverseModeSelect" class="sr-only">Target Mode</label>
+              <select id="reverseModeSelect" class="compact-select" style="width:100%;background:#fff;">
+                <option value="profit_payout" data-i18n="revModeProfit">Target Order Profit</option>
+                <option value="bank_payout" data-i18n="revModePayout">Target Bank Payout</option>
+                <option value="margin_pct" data-i18n="revModeMargin">Target Margin (%)</option>
+              </select>
+            </div>
+            <div class="input-wrap has-prefix">
+              <span class="prefix" id="revPrefix">¥</span>
+              <label for="targetNetInput" class="sr-only">Target Amount</label>
+              <input type="number" id="targetNetInput" value="100" min="0" step="1" />
+            </div>
+          </div>
+          <div class="reverse-output">
+            <span><span data-i18n="recommendLabel">Required Sale Price:</span> <strong id="recommendedPrice">$0.00 USD</strong></span>
+            <button type="button" class="btn-apply-reverse" id="applyReverseBtn" data-i18n="applyPriceBtn">Apply Price</button>
+          </div>
+        </div>
+
+        <!-- Copy & Share Actions -->
+        <div class="action-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+          <button type="button" class="btn-action" id="copyBtn" data-i18n="copyBtn">Copy Breakdown</button>
+          <button type="button" class="btn-action" id="shareBtn" data-i18n="shareBtn">Copy Share Link</button>
+        </div>
+
+        <!-- Inline Scenario Name Input + Save Button (No blocking window.prompt!) -->
+        <div class="save-inline-row">
+          <label for="scenarioNameInput" class="sr-only">Scenario Name</label>
+          <input type="text" id="scenarioNameInput" maxlength="80" placeholder="Scenario name (e.g., Etsy Mug $45)" />
+          <button type="button" class="btn-action primary" id="saveScenarioBtn" data-i18n="saveScenarioBtn">+ Save Scenario</button>
+        </div>
+
+        <div class="copy-fallback" id="copyFallbackBox">
+          <div style="font-size:0.8rem;font-weight:700;color:#92400e;" data-i18n="copyFailHint">Clipboard blocked by browser. Copy below manually:</div>
+          <label for="copyFallbackTextarea" class="sr-only">Copyable output</label>
+          <textarea id="copyFallbackTextarea" readonly></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Saved Scenarios Comparison Table -->
+    <section class="card saved-section" id="saved-scenarios">
+      <h2 style="font-size:1.08rem;margin-bottom:12px;" data-i18n="savedSectionTitle">Saved SKU &amp; Pricing Scenarios</h2>
+      <div id="savedTableContainer"></div>
+    </section>
+
+    <!-- User-Defined Hypothetical Stage-2 FX Estimator -->
+    <section class="fx-sim-card" id="fxSimSection" style="display:none;">
+      <h2 data-i18n="fxSimTitle">Hypothetical Payout FX Estimator (User-Defined Assumptions)</h2>
+      <p class="fx-sim-desc" data-i18n="fxSimDesc">Active when Settlement Currency differs from Bank Payout Currency. Enter your own verified alternative spread and fixed fee.</p>
+      <div class="fx-sim-grid">
+        <div>
+          <label class="field-label" for="altSimSpreadInput" data-i18n="altSpreadLabel">Hypothetical FX Spread (%)</label>
+          <input type="number" id="altSimSpreadInput" value="0.8" min="0" max="25" step="0.1" />
+        </div>
+        <div>
+          <label class="field-label" for="altSimFixedInput"><span data-i18n="altFixedLabel">Hypothetical Fixed Fee</span> (<span class="payout-sym">$</span>)</label>
+          <input type="number" id="altSimFixedInput" value="0" min="0" step="0.01" />
+        </div>
+        <div class="fx-sim-result">
+          <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;" data-i18n="simDiffLabel">Est. Bank Payout Difference</div>
+          <strong id="fxSimDiffOutput" style="font-size:1.05rem;">$0.00</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Official Fee Reference & Methodology FAQ -->
+    <section class="seo-section" id="comparison">
+      <div class="seo-card">
+        <h2 data-i18n="tableTitle">Verified US &amp; UK Official Fee Baselines (As of 2026-11-27)</h2>
+        <div class="table-scroll-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="thPlatform">Platform &amp; Country</th>
+                <th data-i18n="thCut">Platform Fee</th>
+                <th data-i18n="thPay">Processing &amp; Regional Fees</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Etsy (US)</strong></td>
+                <td>$0.20 + 6.5% (+12%/15% Ads, $100 cap)</td>
+                <td>3.0% + $0.25 (+2.5% FX)</td>
+              </tr>
+              <tr>
+                <td><strong>Etsy (UK)</strong></td>
+                <td>$0.20 + 6.5% (+12%/15% Ads, $100 cap)</td>
+                <td>4.0% + £0.20 + 0.48% UK Reg (+20% VAT opt.)</td>
+              </tr>
+              <tr>
+                <td><strong>Fiverr (US/UK)</strong></td>
+                <td>20%</td>
+                <td>$0 PayPal / $1 Bank / $3 Card (batch)</td>
+              </tr>
+              <tr>
+                <td><strong>Stripe (US)</strong></td>
+                <td>0%</td>
+                <td>2.9% + $0.30 (+1.5% Intl, +1.0% FX)</td>
+              </tr>
+              <tr>
+                <td><strong>Stripe (UK)</strong></td>
+                <td>0%</td>
+                <td>1.5% Std / 2.8% Prem UK / 2.5% EEA / 3.15% Intl + £0.20 (+2.0% FX)</td>
+              </tr>
+              <tr>
+                <td><strong>PayPal (US)</strong></td>
+                <td>0%</td>
+                <td>3.49% / 2.99% + fixed ($0.49, €0.39, £0.39) + 1.50% Intl; FX: 3.0% / 4.0% / custom</td>
+              </tr>
+              <tr>
+                <td><strong>PayPal (UK)</strong></td>
+                <td>0%</td>
+                <td>2.90% / 1.20% + fixed (£0.30, €0.35) + 1.29% EEA / 1.99% ROW; FX: 3.0% / custom</td>
+              </tr>
+              <tr>
+                <td><strong>Gumroad</strong></td>
+                <td>10% + $0.50 (5% ≥$20k/mo) / 30% Discover</td>
+                <td>+2.9% + $0.30 Card or +3.49% + $0.49 PayPal</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="seo-card" id="faq">
+        <h2 data-i18n="faqTitle">Methodology &amp; Seller FAQ</h2>
+        <div class="faq-item">
+          <h3 data-i18n="faq1Q">Why separate Estimated Bank Payout from Estimated Order Profit?</h3>
+          <p data-i18n="faq1A">Payment processors deposit revenue minus platform, processing, withdrawal, and FX fees—they never deduct your supplier COGS or external postage.</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-i18n="faq2Q">Why doesn't changing currency change the seller country rules?</h3>
+          <p data-i18n="faq2A">Fee schedules depend on where your merchant account is registered (e.g., Stripe UK charges 2.8% + £0.20 on Premium UK cards and 3.15% + £0.20 on non-EEA international cards).</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-i18n="faq3Q">Privacy &amp; Third-Party Requests</h3>
+          <p data-i18n="faq3A">Your prices, costs, and saved scenarios stay locally in your browser. Live FX requests connect directly to public exchange-rate endpoints.</p>
+        </div>
+      </div>
+    </section>
+    
+
+    <article class="seo-article" id="methodology">
+      <div class="seo-prose-card">
+        <h2>1. Applicable Scope &amp; Coverage Boundaries</h2>
+        <ul>
+          <li>Applies to digital creators selling on Gumroad (Merchant of Record handling global VAT/GST collection).</li>
+          <li>Models Direct Link sales: 10% + $0.50 USD Gumroad fee (or 5% + $0.50 USD once monthly paid sales reach $20,000) PLUS third-party processor fees (2.9% + $0.30 Card or 3.49% + $0.49 PayPal).</li>
+          <li>Models Gumroad Discover marketplace sales at 30% flat all-in (which includes payment processing).</li>
+        </ul>
+        <h3>Verified Calculation Formula</h3>
+        <div class="formula-box">Direct Card Sale Fee = (10% or 5% × Price + $0.50) + (2.9% × Price + $0.30)  |  Discover Marketplace Fee = 30% × Price (all-in)</div>
+      </div>
+
+      <div class="seo-prose-card">
+        <h2>2. Step-by-Step Worked Example (Engine v2026.11.27-v2.2)</h2>
+        <p>
+          Suppose you process an order with item price <strong>$50.00 USD</strong>
+          
+          ,
+           giving an order subtotal of <strong>$50.00 USD</strong>:
+        </p>
+        <ul>
+          <li><strong>10% + $0.50 USD:</strong> -$5.50 USD</li><li><strong>Card 2.9% + $0.30:</strong> -$1.75 USD</li>
+          
+          <li><strong>Stage 1 — Balance After Platform Fees:</strong> $42.75 USD</li>
+          <li><strong>Stage 2 — Estimated Bank Payout:</strong> $42.75 USD</li>
+          <li><strong>Stage 3 — Estimated Order Profit (after $0.00 USD separately paid operating costs):</strong> <strong>$42.75 USD</strong> (85.5% margin)</li>
+        </ul>
+        <p style="margin-top:10px;">
+          <strong>Reverse Pricing Check:</strong> Using the unified solver with the exact same cost and fee settings, to achieve a net order profit of
+          <strong>$50.00 USD</strong>, you must price your item at
+          <strong>$58.32 USD</strong> (verified net profit: $50.00 USD).
+        </p>
+      </div>
+
+      <div class="seo-prose-card">
+        <h2>3. Official Sources, Verification Date &amp; Revision Log</h2>
+        <ul>
+          <li><a href="https://gumroad.com/help/article/66-gumroads-fees" target="_blank" rel="noopener noreferrer">Gumroad Official Fees ↗</a> (Verified 2026-11-27)</li>
+          
+        </ul>
+        <h3>Revision Log</h3>
+        <ul>
+          <li><strong>2026-11-27 (v2.2):</strong> Added Stripe settlement-currency minimum charge floor ($0.50 USD / £0.30 GBP), verified UK Stripe card tiers (2.8% Premium UK, 3.15% Intl), two-stage settlement FX, and 3-stage bank payout vs. order profit split.</li>
+        </ul>
+      </div>
+    </article>
+
+    <section class="calc-hub-section" id="all-calculators" aria-label="Dedicated Platform &amp; Regional Calculators">
+      <h2>Verified Platform &amp; Regional Fee Calculators</h2>
+      <div class="calc-hub-grid">
+        <a class="hub-link-card" href="../../index.html">
+          <strong>All-in-One Multi-Currency Hub</strong>
+          <span>Compare Etsy, Fiverr, Stripe, PayPal &amp; Gumroad in 7 languages</span>
+        </a>
+      <a class="hub-link-card" href="../../en-us/etsy-fee-calculator/">
+        <strong>US Etsy Fee Calculator</strong>
+        <span>6.5% tx + 3%+$0.25 Etsy Payments + Offsite Ads $100 cap</span>
+      </a>
+      <a class="hub-link-card" href="../../en-gb/etsy-fee-calculator/">
+        <strong>UK Etsy Fee Calculator</strong>
+        <span>4% + £0.20 payment + 0.48% UK Regulatory Fee + VAT option</span>
+      </a>
+      <a class="hub-link-card" href="../../en-us/stripe-fee-calculator/">
+        <strong>US Stripe Fee Calculator</strong>
+        <span>2.9% + $0.30 card, +1.5% Intl, $0.50 USD min charge &amp; reverse invoice</span>
+      </a>
+      <a class="hub-link-card" href="../../en-gb/stripe-fee-calculator/">
+        <strong>UK Stripe Fee Calculator</strong>
+        <span>1.5% Std / 2.8% Prem UK / 2.5% EEA / 3.15% Intl + £0.20</span>
+      </a>
+      <a class="hub-link-card" href="../../en-us/paypal-fee-calculator/">
+        <strong>US PayPal Fee Calculator</strong>
+        <span>3.49% Checkout / 2.99% Card + currency fixed fee table</span>
+      </a>
+      <a class="hub-link-card" href="../../en-gb/paypal-fee-calculator/">
+        <strong>UK PayPal Fee Calculator</strong>
+        <span>2.90% Commercial + £0.30 + EEA (1.29%) / ROW (1.99%) surcharges</span>
+      </a>
+      <a class="hub-link-card" href="../../en/fiverr-fee-calculator/">
+        <strong>Fiverr Commission Calculator</strong>
+        <span>20% commission, batch withdrawal amortization &amp; quote solver</span>
+      </a>
+      <a class="hub-link-card" href="../../en/gumroad-fee-calculator/">
+        <strong>Gumroad Fee Calculator</strong>
+        <span>10%+$0.50 Direct vs 5% High-Volume vs 30% Discover marketplace</span>
+      </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <span data-i18n="footerText">© 2026 FeeClear Calculator · Local Calculation Engine · </span>
+      <a href="../../privacy.html" data-i18n="privacyLinkText">Privacy &amp; Data Policy</a>
+      <span aria-hidden="true"> · </span>
+      <a href="https://github.com/fangrenyu634-cell/feeclear/issues" target="_blank" rel="noopener noreferrer" data-i18n="feedbackLinkText">Report Fee Update / Feedback</a>
+      <span aria-hidden="true"> · </span>
+      <a href="https://github.com/fangrenyu634-cell/feeclear" target="_blank" rel="noopener noreferrer" data-i18n="githubLinkText">Open Source (GitHub)</a>
+    </p>
+  </footer>
+
+  <script>window.FEECLEAR_PAGE_CONFIG = {"lang":"en","platform":"gumroad","sellerCountry":"US","saleCurrency":"USD","settlementCurrency":"USD","payoutCurrency":"USD","defaults":{"salePrice":29,"itemCost":0,"gumroadMode":"direct_stripe","gumroadHighVolume":false,"reverseTarget":50},"pageSlug":"en/gumroad-fee-calculator","lockInitialHeading":true,"heading":"Gumroad Creator Fee & Net Payout Calculator","subtitle":"Compare Direct Link sales (10% + $0.50 or 5% ≥$20k/mo + card/PayPal processor fees) vs. 30% all-in Gumroad Discover sales."};</script>
+  <script src="../../fees-engine.js"></script>
+  <script src="../../i18n.js"></script>
+  <script src="../../app.js"></script>
+</body>
+</html>
