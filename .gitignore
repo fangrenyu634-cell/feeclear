@@ -3,7 +3,8 @@
 
 # Local deployment bundles & audit outputs
 dist/
-feeclear-upload.zip
+media/
+*.zip
 live-deployment-audit.json
 verification-evidence.json
 
