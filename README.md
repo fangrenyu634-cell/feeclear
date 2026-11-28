@@ -4,7 +4,7 @@
 
 FeeClear is a zero-dependency, client-side calculator that separates **Buyer Payment Currency**, **Platform Settlement Currency**, **Estimated Bank Payout**, and **Net Order Profit** across **Etsy, Stripe, PayPal, Fiverr, and Gumroad** using verified **United States (US)** and **United Kingdom (GB)** fee schedules plus a transparent **Custom Schedule** mode.
 
-All calculations, saved pricing scenarios, and reverse target-profit solvers execute locally in the browser with zero backend servers and zero analytics trackers.
+All calculations, saved pricing scenarios, and reverse target-profit solvers execute locally in the browser with zero backend servers and zero ad or marketing cookies (the live site uses cookie-free Cloudflare Web Analytics solely for aggregate page-visit and performance metrics).
 
 ---
 
