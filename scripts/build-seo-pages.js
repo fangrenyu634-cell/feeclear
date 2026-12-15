@@ -286,7 +286,7 @@ function renderHubSection(relativePrefix) {
     <section class="calc-hub-section" id="all-calculators" aria-label="Dedicated Platform &amp; Regional Calculators">
       <h2>Verified Platform &amp; Regional Fee Calculators</h2>
       <div class="calc-hub-grid">
-        <a class="hub-link-card" href="${relativePrefix}index.html">
+        <a class="hub-link-card" href="${relativePrefix === "/" ? "./" : relativePrefix || "./"}">
           <strong>All-in-One Multi-Currency Hub</strong>
           <span>Compare Etsy, Fiverr, Stripe, PayPal &amp; Gumroad in 7 languages</span>
         </a>${cards}
@@ -436,7 +436,7 @@ ${hreflangTags}
 
   <header>
     <div class="nav-wrap">
-      <a href="${relPrefix}index.html" class="brand">
+      <a href="${relPrefix}" class="brand">
         <span class="brand-badge">$</span>
         <span>FeeClear</span>
       </a>
@@ -481,7 +481,7 @@ ${renderHubSection(relPrefix)}
   <footer>
     <p>
       <span data-i18n="footerText">© 2026 FeeClear Calculator · Local Calculation Engine · </span>
-      <a href="${relPrefix}privacy.html" data-i18n="privacyLinkText">Privacy &amp; Data Policy</a>
+      <a href="${relPrefix}privacy" data-i18n="privacyLinkText">Privacy &amp; Data Policy</a>
       <span aria-hidden="true"> · </span>
       <a href="https://github.com/fangrenyu634-cell/feeclear/issues" target="_blank" rel="noopener noreferrer" data-i18n="feedbackLinkText">Report Fee Update / Feedback</a>
       <span aria-hidden="true"> · </span>
@@ -508,6 +508,7 @@ const html404 = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/" />
   <title>404 Page Not Found — FeeClear Seller Calculators</title>
   <meta name="robots" content="noindex" />
   <link rel="stylesheet" href="/styles.css" />
@@ -539,11 +540,11 @@ fs.writeFileSync(path.join(ROOT_DIR, "404.html"), html404, "utf8");
 const sitemapUrls = [
   `${SITE_ORIGIN}/`,
   ...PAGES.map((p) => `${SITE_ORIGIN}/${p.slug}/`),
-  `${SITE_ORIGIN}/privacy.html`
+  `${SITE_ORIGIN}/privacy`
 ];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls.map((u) => `  <url>\n    <loc>${esc(u)}</loc>\n    <lastmod>${VERIFIED_DATE}</lastmod>\n  </url>`).join("\n")}
+${sitemapUrls.map((u) => `  <url>\n    <loc>${esc(u)}</loc>\n    <lastmod>2026-12-15</lastmod>\n  </url>`).join("\n")}
 </urlset>
 `;
 fs.writeFileSync(path.join(ROOT_DIR, "sitemap.xml"), sitemapXml, "utf8");
