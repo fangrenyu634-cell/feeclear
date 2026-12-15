@@ -21,6 +21,7 @@ All calculations, saved pricing scenarios, and reverse target-profit solvers exe
 | **UK PayPal Calculator** | `2.90%` Commercial + `£0.30` (`1.20%` guest card) + `+1.29%` EEA / `+1.99%` Rest-of-World cross-border surcharges | [/en-gb/paypal-fee-calculator/](https://feeclear.pages.dev/en-gb/paypal-fee-calculator/) |
 | **Fiverr Calculator** | `20%` flat commission, batch withdrawal fee amortization (`$0` / `$1` / `$3`), and reverse client quote solver | [/en/fiverr-fee-calculator/](https://feeclear.pages.dev/en/fiverr-fee-calculator/) |
 | **Gumroad Calculator** | `10% + $0.50` Direct (`5% + $0.50` at `≥ $20k/mo`) + processor fees vs. `30%` all-in Gumroad Discover | [/en/gumroad-fee-calculator/](https://feeclear.pages.dev/en/gumroad-fee-calculator/) |
+| **Payhip Fee & Plan Calculator** | Free (`$0 + 5%`) vs. Plus (`$29 + 2%`) vs. Pro (`$99 + 0%`) + Stripe/PayPal processing & `$966.67` / `$3,500` upgrade break-evens | [/en/payhip-fee-calculator/](https://feeclear.pages.dev/en/payhip-fee-calculator/) |
 
 ---
 

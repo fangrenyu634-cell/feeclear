@@ -12,8 +12,15 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  const RULE_VERSION = "2026.11.27-v2.2";
-  const LEGACY_COMPAT_VERSIONS = ["2026.11.27-v2", "2026.11.27-v2.1"];
+  const RULE_VERSION = "2026.12.15-v2.3";
+  const LEGACY_COMPAT_VERSIONS = ["2026.11.27-v2", "2026.11.27-v2.1", "2026.11.27-v2.2"];
+
+  // Official Payhip Plans (https://payhip.com/pricing — Verified 2026-12-15)
+  const PAYHIP_PLANS = {
+    free: { monthlyUsd: 0, txRate: 0.05 },
+    plus: { monthlyUsd: 29, txRate: 0.02 },
+    pro: { monthlyUsd: 99, txRate: 0.00 }
+  };
 
   // Official Stripe Minimum Charge Amounts by Settlement Currency (https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts)
   const STRIPE_MIN_CHARGE_BY_SETTLEMENT = {
@@ -46,7 +53,7 @@
   };
 
   const ALLOWED_ENUMS = {
-    platform: ["etsy", "fiverr", "stripe", "paypal", "gumroad"],
+    platform: ["etsy", "fiverr", "stripe", "paypal", "gumroad", "payhip"],
     sellerCountry: ["US", "GB", "CUSTOM"],
     currency: Object.keys(CURRENCIES),
     payoutFxMode: ["spread_fee", "custom_rate"],
@@ -59,6 +66,8 @@
     paypalUkCrossBorder: ["domestic", "eea", "row"],
     paypalUkFxRule: ["official_3", "custom"],
     gumroadMode: ["direct_stripe", "direct_paypal", "discover"],
+    payhipPlan: ["free", "plus", "pro"],
+    payhipProcessor: ["stripe_us", "paypal_us", "stripe_uk", "paypal_uk", "none"],
     reverseMode: ["profit_payout", "bank_payout", "margin_pct"],
     lang: ["zh", "en", "de", "es", "fr", "ja", "pt"]
   };
@@ -140,6 +149,18 @@
         verifiedDate: "2026-11-27",
         scope: "Gumroad Direct & Discover (USD account settlement)",
         links: [{ label: "Gumroad Official Fees", url: "https://gumroad.com/help/article/66-gumroads-fees" }]
+      }
+    },
+    payhip: {
+      US: {
+        verifiedDate: "2026-12-15",
+        scope: "Payhip Free ($0/mo + 5%), Plus ($29/mo + 2%), Pro ($99/mo + 0%); Stripe/PayPal fees charged separately",
+        links: [{ label: "Payhip Official Pricing", url: "https://payhip.com/pricing" }]
+      },
+      GB: {
+        verifiedDate: "2026-12-15",
+        scope: "Payhip Free ($0/mo + 5%), Plus ($29/mo + 2%), Pro ($99/mo + 0%); Stripe UK / PayPal UK fees charged separately",
+        links: [{ label: "Payhip Official Pricing", url: "https://payhip.com/pricing" }]
       }
     }
   };
@@ -240,6 +261,10 @@
 
     base.gumroadMode = validEnum(raw.gumroadMode, ALLOWED_ENUMS.gumroadMode, base.gumroadMode || "direct_stripe");
     base.gumroadHighVolume = Boolean(raw.gumroadHighVolume);
+
+    base.payhipPlan = validEnum(raw.payhipPlan, ALLOWED_ENUMS.payhipPlan, base.payhipPlan || "free");
+    base.payhipProcessor = validEnum(raw.payhipProcessor, ALLOWED_ENUMS.payhipProcessor, base.payhipProcessor || "stripe_us");
+    base.payhipMonthlySales = clampNum(raw.payhipMonthlySales, 0, 1e9, base.payhipMonthlySales ?? 1200);
 
     base.customPlatformPct = clampNum(raw.customPlatformPct, 0, 95, base.customPlatformPct ?? 10);
     base.customPlatformFixed = clampNum(raw.customPlatformFixed, 0, 1e6, base.customPlatformFixed ?? 0.30);
@@ -375,6 +400,11 @@
       const gPct = params.gumroadHighVolume ? "5%" : "10%";
       return `Direct: ${gPct} + $0.50 + Proc`;
     }
+    if (p === "payhip") {
+      const planMap = { free: "Free (5%)", plus: "Plus ($29/mo + 2%)", pro: "Pro ($99/mo + 0%)" };
+      const procMap = { stripe_us: "+ Stripe US", paypal_us: "+ PayPal US", stripe_uk: "+ Stripe UK", paypal_uk: "+ PayPal UK", none: "(Payhip Only)" };
+      return `${planMap[params.payhipPlan || "free"] || "Free (5%)"} ${procMap[params.payhipProcessor || "stripe_us"] || ""}`.trim();
+    }
     return "";
   }
 
@@ -439,6 +469,10 @@
 
       gumroadMode: "direct_stripe",
       gumroadHighVolume: false,
+
+      payhipPlan: "free",
+      payhipProcessor: "stripe_us",
+      payhipMonthlySales: 1200,
 
       stage1CustomSpreadPct: 2.0, // Used when saleCurr != settleCurr on Custom / unverified platform conversion
       externalFxSpreadPct: 1.5,
@@ -657,6 +691,44 @@
           if (s1Pct > 0) {
             const curFees = feeLines.reduce(function (s, i) { return s + i.amount; }, 0);
             feeLines.push({ code: "gumroad_s1_fx", labelKey: "platformFxFee", detail: `${saleCurr}→${settleCurr} ${(s1Pct * 100).toFixed(2)}% (Assumed)`, amount: roundMoney(Math.max(0, orderRevenue - curFees) * s1Pct, saleCurr) });
+          }
+        }
+      } else if (platform === "payhip") {
+        const planKey = validEnum(params.payhipPlan, ALLOWED_ENUMS.payhipPlan, "free");
+        const planSpec = PAYHIP_PLANS[planKey] || PAYHIP_PLANS.free;
+        const planLabelMap = { free: "Free 5%", plus: "Plus 2%", pro: "Pro 0%" };
+        if (planSpec.txRate > 0) {
+          feeLines.push({
+            code: "payhip_tx",
+            labelKey: "txFee",
+            detail: `Payhip ${planLabelMap[planKey]}`,
+            amount: roundMoney(orderRevenue * planSpec.txRate, saleCurr)
+          });
+        }
+        const procKey = validEnum(params.payhipProcessor, ALLOWED_ENUMS.payhipProcessor, "stripe_us");
+        if (procKey !== "none") {
+          const procSpecs = {
+            stripe_us: { pct: 0.029, fixed: 0.30, fixedCurr: "USD", label: "Stripe US 2.9% + $0.30" },
+            paypal_us: { pct: 0.0349, fixed: 0.49, fixedCurr: "USD", label: "PayPal US 3.49% + $0.49" },
+            stripe_uk: { pct: 0.015, fixed: 0.20, fixedCurr: "GBP", label: "Stripe UK 1.5% + £0.20" },
+            paypal_uk: { pct: 0.029, fixed: 0.30, fixedCurr: "GBP", label: "PayPal UK 2.90% + £0.30" }
+          };
+          const ps = procSpecs[procKey] || procSpecs.stripe_us;
+          const procFixedInSale = convertByUsdMap(ps.fixed, ps.fixedCurr, saleCurr, usdRates);
+          const procAmt = (orderRevenue + buyerTax) * ps.pct + procFixedInSale;
+          feeLines.push({
+            code: "payhip_processor",
+            labelKey: "payProcFee",
+            detail: ps.label,
+            amount: roundMoney(procAmt, saleCurr)
+          });
+        }
+        if (stage1NeedsFx) {
+          warnings.push("unverified_stage1_buyer_fx");
+          const s1Pct = clampNum(params.stage1CustomSpreadPct, 0, 30, 0) / 100;
+          if (s1Pct > 0) {
+            const curFees = feeLines.reduce(function (s, i) { return s + i.amount; }, 0);
+            feeLines.push({ code: "payhip_s1_fx", labelKey: "platformFxFee", detail: `${saleCurr}→${settleCurr} ${(s1Pct * 100).toFixed(2)}% (Assumed)`, amount: roundMoney(Math.max(0, orderRevenue - curFees) * s1Pct, saleCurr) });
           }
         }
       }
@@ -996,9 +1068,48 @@
     };
   }
 
+  /**
+   * Compares Payhip monthly platform costs across Free ($0 + 5%), Plus ($29 + 2%), and Pro ($99 + 0%),
+   * assuming identical payment processor and tax rates across plans.
+   * Exact break-even thresholds: Free vs Plus = $966.67/mo; Plus vs Pro = $3,500.00/mo.
+   */
+  function comparePayhipPlans(monthlyRevenueUsd) {
+    const rev = clampNum(monthlyRevenueUsd, 0, 1e9, 0);
+    const freeCost = roundMoney(rev * PAYHIP_PLANS.free.txRate, "USD");
+    const plusCost = roundMoney(PAYHIP_PLANS.plus.monthlyUsd + rev * PAYHIP_PLANS.plus.txRate, "USD");
+    const proCost = roundMoney(PAYHIP_PLANS.pro.monthlyUsd + rev * PAYHIP_PLANS.pro.txRate, "USD");
+
+    const freeToPlusBreakEvenUsd = roundMoney(PAYHIP_PLANS.plus.monthlyUsd / (PAYHIP_PLANS.free.txRate - PAYHIP_PLANS.plus.txRate), "USD");
+    const plusToProBreakEvenUsd = roundMoney((PAYHIP_PLANS.pro.monthlyUsd - PAYHIP_PLANS.plus.monthlyUsd) / (PAYHIP_PLANS.plus.txRate - PAYHIP_PLANS.pro.txRate), "USD");
+
+    let recommendedPlan = "free";
+    let minCost = freeCost;
+    if (plusCost <= minCost) {
+      recommendedPlan = "plus";
+      minCost = plusCost;
+    }
+    if (proCost <= minCost) {
+      recommendedPlan = "pro";
+      minCost = proCost;
+    }
+
+    return {
+      monthlyRevenueUsd: rev,
+      freeCostUsd: freeCost,
+      plusCostUsd: plusCost,
+      proCostUsd: proCost,
+      recommendedPlan,
+      minCostUsd: minCost,
+      savingsVsFreeUsd: roundMoney(Math.max(0, freeCost - minCost), "USD"),
+      freeToPlusBreakEvenUsd,
+      plusToProBreakEvenUsd
+    };
+  }
+
   return {
     RULE_VERSION,
     LEGACY_COMPAT_VERSIONS,
+    PAYHIP_PLANS,
     STRIPE_MIN_CHARGE_BY_SETTLEMENT,
     CURRENCIES,
     ALLOWED_ENUMS,
@@ -1018,6 +1129,7 @@
     getDynamicBadge,
     evaluateOrder,
     solveTargetPrice,
-    computeDecisionMetrics
+    computeDecisionMetrics,
+    comparePayhipPlans
   };
 });

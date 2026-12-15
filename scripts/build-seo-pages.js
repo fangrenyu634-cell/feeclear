@@ -245,6 +245,33 @@ const PAGES = [
     formulaText: "Direct Card Sale Fee = (10% or 5% × Price + $0.50) + (2.9% × Price + $0.30)  |  Discover Marketplace Fee = 30% × Price (all-in)",
     exampleParams: { platform: "gumroad", sellerCountry: "US", saleCurrency: "USD", settlementCurrency: "USD", payoutCurrency: "USD", salePrice: 50, itemCost: 0, gumroadMode: "direct_stripe", gumroadHighVolume: false, usdRates: buildRates },
     reverseExampleTarget: 50
+  },
+  {
+    slug: "en/payhip-fee-calculator",
+    htmlLang: "en",
+    hreflang: "en",
+    altSlug: null,
+    altHreflang: null,
+    hubTitle: "Payhip Fee & Plan Break-Even Calculator",
+    hubDesc: "Free (5%) vs Plus ($29 + 2%) vs Pro ($99 + 0%): $966.67 & $3,500 break-evens",
+    title: "Payhip Fee & Plan Break-Even Calculator: Free vs. Plus vs. Pro (2026) — FeeClear",
+    description: "Calculate Payhip Free (5%), Plus ($29/mo + 2%), and Pro ($99/mo + 0%) fees plus Stripe/PayPal processing, and check exact monthly upgrade break-even points ($966.67 for Plus, $3,500 for Pro).",
+    h1: "Payhip Fee & Monthly Plan Break-Even Calculator",
+    subtitle: "Compare Payhip Free ($0/mo + 5%), Plus ($29/mo + 2%), and Pro ($99/mo + 0%) alongside Stripe or PayPal processing fees to see exactly when upgrading saves money.",
+    config: {
+      lang: "en", platform: "payhip", sellerCountry: "US",
+      saleCurrency: "USD", settlementCurrency: "USD", payoutCurrency: "USD",
+      defaults: { salePrice: 39, itemCost: 0, payhipPlan: "free", payhipProcessor: "stripe_us", payhipMonthlySales: 1200, reverseTarget: 50 }
+    },
+    scopeItems: [
+      "Applies to digital downloads, courses, coaching, memberships, and physical products sold on Payhip across Free ($0/mo + 5%), Plus ($29/mo + 2%), and Pro ($99/mo + 0%) plans (all plans share the same core features).",
+      "Models third-party payment processor fees separately (Stripe US 2.9% + $0.30, PayPal US 3.49% + $0.49, Stripe UK 1.5% + £0.20, PayPal UK 2.90% + £0.30, or Payhip-only mode).",
+      "Assuming identical payment processor and tax rates across plans, monthly Payhip platform cost breaks even between Free and Plus at $966.67/month in gross sales (29 / 0.03), and between Plus and Pro at $3,500.00/month ((99 - 29) / 0.02).",
+      "Excludes international card surcharges beyond the selected processor preset, optional Payhip EU/UK VAT handling adjustments, and personal/corporate income taxes."
+    ],
+    formulaText: "Per-Order Fee = Payhip Plan % (5% / 2% / 0%) × Price + Processor Fee  |  Monthly Plan Cost: Free = 0.05×R, Plus = $29 + 0.02×R (Break-Even $966.67/mo), Pro = $99 (Break-Even $3,500/mo)",
+    exampleParams: { platform: "payhip", sellerCountry: "US", saleCurrency: "USD", settlementCurrency: "USD", payoutCurrency: "USD", salePrice: 50, itemCost: 0, payhipPlan: "free", payhipProcessor: "stripe_us", payhipMonthlySales: 1200, usdRates: buildRates },
+    reverseExampleTarget: 50
   }
 ];
 
@@ -321,6 +348,7 @@ function renderWorkedExampleAndMethodology(page) {
         </ul>
         <h3>Revision Log</h3>
         <ul>
+          <li><strong>2026-12-15 (v2.3):</strong> Added Payhip per-order fee calculator and interactive Free ($0 + 5%) vs. Plus ($29 + 2%) vs. Pro ($99 + 0%) monthly plan break-even solver ($966.67/mo and $3,500/mo thresholds).</li>
           <li><strong>${VERIFIED_DATE} (v2.2):</strong> Added Stripe settlement-currency minimum charge floor ($0.50 USD / £0.30 GBP), verified UK Stripe card tiers (2.8% Premium UK, 3.15% Intl), two-stage settlement FX, and 3-stage bank payout vs. order profit split.</li>
         </ul>
       </div>

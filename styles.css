@@ -1316,3 +1316,84 @@ footer a:hover {
   font-size: 0.78rem;
   color: var(--text-muted);
 }
+
+/* Payhip Monthly Plan Upgrade & Break-Even Comparison Card */
+.payhip-plan-box {
+  background: #f5f3ff;
+  border: 1.5px solid #ddd6fe;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.payhip-plan-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #5b21b6;
+  margin-bottom: 4px;
+}
+
+.payhip-plan-sub {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+
+.payhip-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 560px) {
+  .payhip-plan-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.payhip-tier-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px;
+  min-width: 0;
+}
+
+.payhip-tier-card.recommended {
+  border: 2px solid #7c3aed;
+  background: #faf5ff;
+}
+
+.payhip-tier-name {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.payhip-tier-cost {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.payhip-tier-card.recommended .payhip-tier-cost {
+  color: #5b21b6;
+}
+
+.payhip-tier-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.payhip-plan-rec {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #4c1d95;
+  background: #ede9fe;
+  border-radius: 8px;
+  padding: 8px 10px;
+}

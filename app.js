@@ -15,7 +15,7 @@
     FX_CACHE: "feeclear_fx_cache_v21"
   };
 
-  const PLATFORM_LIST = ["etsy", "fiverr", "stripe", "paypal", "gumroad"];
+  const PLATFORM_LIST = ["etsy", "fiverr", "stripe", "paypal", "gumroad", "payhip"];
 
   function createDefaultPlatformState(platform) {
     const map = {
@@ -55,6 +55,13 @@
         stage1CustomSpreadPct: 2.0,
         gumroadMode: "direct_stripe", gumroadHighVolume: false,
         reverseMode: "profit_payout", reverseTarget: 50
+      },
+      payhip: {
+        salePrice: 39, shippingCharged: 0, buyerTaxCollected: 0, discountPct: 0,
+        itemCost: 0, shippingCost: 0, adAcquisitionCost: 0, costInPayoutCurrency: false,
+        stage1CustomSpreadPct: 2.0,
+        payhipPlan: "free", payhipProcessor: "stripe_us", payhipMonthlySales: 1200,
+        reverseMode: "profit_payout", reverseTarget: 50
       }
     };
     return Object.assign({
@@ -87,7 +94,8 @@
       fiverr: createDefaultPlatformState("fiverr"),
       stripe: createDefaultPlatformState("stripe"),
       paypal: createDefaultPlatformState("paypal"),
-      gumroad: createDefaultPlatformState("gumroad")
+      gumroad: createDefaultPlatformState("gumroad"),
+      payhip: createDefaultPlatformState("payhip")
     },
     fx: {
       usdRates: {},
@@ -396,6 +404,13 @@
     const elGumHv = $("opt_gumroadHighVolume");
     if (elGumHv) pState.gumroadHighVolume = Boolean(elGumHv.checked);
 
+    const elPhPlan = $("opt_payhipPlan");
+    if (elPhPlan) pState.payhipPlan = Engine.validEnum(elPhPlan.value, Engine.ALLOWED_ENUMS.payhipPlan, "free");
+    const elPhProc = $("opt_payhipProcessor");
+    if (elPhProc) pState.payhipProcessor = Engine.validEnum(elPhProc.value, Engine.ALLOWED_ENUMS.payhipProcessor, "stripe_us");
+    const elPhMonthly = $("opt_payhipMonthlySales");
+    if (elPhMonthly) pState.payhipMonthlySales = Engine.clampNum(elPhMonthly.value, 0, 1e9, 1200);
+
     persistWorkspace();
   }
 
@@ -702,6 +717,22 @@
         if (pState.gumroadMode !== "discover") {
           container.appendChild(buildCheckboxToggle("opt_gumroadHighVolume", o.gumHighVolLabel, o.gumHighVolSub, pState.gumroadHighVolume));
         }
+      } else if (plat === "payhip") {
+        const row = mkEl("div", "field-row");
+        row.appendChild(buildSelectGroup("opt_payhipPlan", o.payhipPlanLabel, [
+          ["free", o.payhipPlanFree],
+          ["plus", o.payhipPlanPlus],
+          ["pro", o.payhipPlanPro]
+        ], pState.payhipPlan));
+        row.appendChild(buildSelectGroup("opt_payhipProcessor", o.payhipProcLabel, [
+          ["stripe_us", o.payhipProcStripeUs],
+          ["paypal_us", o.payhipProcPaypalUs],
+          ["stripe_uk", o.payhipProcStripeUk],
+          ["paypal_uk", o.payhipProcPaypalUk],
+          ["none", o.payhipProcNone]
+        ], pState.payhipProcessor));
+        container.appendChild(row);
+        container.appendChild(buildNumberGroup("opt_payhipMonthlySales", o.payhipMonthlyLabel, 0, 50, pState.payhipMonthlySales));
       }
     }
 
@@ -789,7 +820,7 @@
       $("page-heading").textContent = pageCfg.heading;
       $("page-subtitle").textContent = pageCfg.subtitle;
     } else {
-      const pTitleMap = { etsy: "Etsy", fiverr: "Fiverr", stripe: "Stripe", paypal: "PayPal", gumroad: "Gumroad" };
+      const pTitleMap = { etsy: "Etsy", fiverr: "Fiverr", stripe: "Stripe", paypal: "PayPal", gumroad: "Gumroad", payhip: "Payhip" };
       const pName = pTitleMap[state.currentPlatform] || "Etsy";
       $("page-heading").textContent = d.titleTpl.replace("{p}", pName);
       $("page-subtitle").textContent = d.subTpl;
@@ -954,6 +985,41 @@
       const sign = diffPayout > 0 ? "+" : "";
       $("fxSimDiffOutput").textContent = `${sign}${formatMoney(diffPayout, res.payoutCurrency)} (${formatMoney(altRes.estimatedBankPayout, res.payoutCurrency)})`;
       $("fxSimDiffOutput").style.color = diffPayout > 0 ? "var(--green)" : (diffPayout < 0 ? "var(--rose)" : "var(--text)");
+    }
+
+    // Payhip Monthly Plan Upgrade & Break-Even Comparison Card (Safe DOM)
+    const phBox = $("payhipPlanBox");
+    if (phBox) {
+      if (state.currentPlatform === "payhip" && state.sellerCountry !== "CUSTOM") {
+        const pState = state.platforms.payhip;
+        const cmp = Engine.comparePayhipPlans(pState.payhipMonthlySales);
+        const o = d.opts;
+        phBox.style.display = "block";
+        phBox.textContent = "";
+        phBox.appendChild(mkEl("div", "payhip-plan-title", o.payhipBreakEvenTitle));
+        phBox.appendChild(mkEl("div", "payhip-plan-sub", o.payhipBreakEvenSub));
+
+        const grid = mkEl("div", "payhip-plan-grid");
+        const plans = [
+          { key: "free", name: "Free ($0 + 5%)", cost: cmp.freeCostUsd, meta: "Best < $966.67/mo" },
+          { key: "plus", name: "Plus ($29 + 2%)", cost: cmp.plusCostUsd, meta: "Break-even: $966.67/mo" },
+          { key: "pro", name: "Pro ($99 + 0%)", cost: cmp.proCostUsd, meta: "Break-even: $3,500/mo" }
+        ];
+        plans.forEach(function (pl) {
+          const card = mkEl("div", "payhip-tier-card" + (cmp.recommendedPlan === pl.key ? " recommended" : ""));
+          card.appendChild(mkEl("div", "payhip-tier-name", pl.name));
+          card.appendChild(mkEl("div", "payhip-tier-cost", formatMoney(pl.cost, "USD") + "/mo"));
+          card.appendChild(mkEl("div", "payhip-tier-meta", pl.meta));
+          grid.appendChild(card);
+        });
+        phBox.appendChild(grid);
+
+        const recLabelMap = { free: "Free ($0/mo + 5%)", plus: "Plus ($29/mo + 2%)", pro: "Pro ($99/mo + 0%)" };
+        const recText = `${o.payhipRecPrefix} ${recLabelMap[cmp.recommendedPlan]}${cmp.savingsVsFreeUsd > 0 ? ` · ${o.payhipSaveVsFree} ${formatMoney(cmp.savingsVsFreeUsd, "USD")}/mo` : ""}`;
+        phBox.appendChild(mkEl("div", "payhip-plan-rec", recText));
+      } else {
+        phBox.style.display = "none";
+      }
     }
 
     clearTimeout(ariaDebounceTimer);

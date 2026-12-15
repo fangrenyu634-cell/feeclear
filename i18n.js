@@ -124,7 +124,22 @@ window.FeeClearI18n = {
       gumDirectPaypal: "自有链接直售 — PayPal 通道 (3.49% + $0.49)",
       gumDiscover: "Gumroad Discover 官方市场推荐 (30%全包)",
       gumHighVolLabel: "当月销售额已满 $20,000 (直售平台费降至 5% + $0.50)",
-      gumHighVolSub: "适用 Gumroad 当月高交易量阶梯优惠"
+      gumHighVolSub: "适用 Gumroad 当月高交易量阶梯优惠",
+      payhipPlanLabel: "Payhip 套餐版本",
+      payhipPlanFree: "免费版 Free ($0/月 + 5% 平台费)",
+      payhipPlanPlus: "进阶版 Plus ($29/月 + 2% 平台费)",
+      payhipPlanPro: "专业版 Pro ($99/月 + 0% 平台费)",
+      payhipProcLabel: "支付通道处理费 (另计)",
+      payhipProcStripeUs: "Stripe 美国标准卡 (2.9% + $0.30)",
+      payhipProcPaypalUs: "PayPal 美国标准 (3.49% + $0.49)",
+      payhipProcStripeUk: "Stripe 英国标准卡 (1.5% + £0.20)",
+      payhipProcPaypalUk: "PayPal 英国标准 (2.90% + £0.30)",
+      payhipProcNone: "仅看 Payhip 平台费 (不含支付通道)",
+      payhipMonthlyLabel: "预计月销售额 (USD，用于测算套餐升级临界点)",
+      payhipBreakEvenTitle: "Payhip 月度套餐成本与升级盈亏平衡测算",
+      payhipBreakEvenSub: "在支付通道费率相同前提下，对比三档套餐的月度 Payhip 平台总支出（升级临界点：月销 $966.67 升 Plus，$3,500.00 升 Pro）",
+      payhipRecPrefix: "当前月销最省方案：",
+      payhipSaveVsFree: "比免费版每月多省"
     }
   },
 
@@ -249,7 +264,22 @@ window.FeeClearI18n = {
       gumDirectPaypal: "Direct Link — PayPal Processing (3.49% + $0.49)",
       gumDiscover: "Gumroad Discover Marketplace (30% All-In)",
       gumHighVolLabel: "Monthly sales ≥ $20,000 (5% + $0.50 direct tier)",
-      gumHighVolSub: "Applies Gumroad's reduced 5% creator tier for the month"
+      gumHighVolSub: "Applies Gumroad's reduced 5% creator tier for the month",
+      payhipPlanLabel: "Payhip Plan Tier",
+      payhipPlanFree: "Free Forever ($0/mo + 5% fee)",
+      payhipPlanPlus: "Plus Plan ($29/mo + 2% fee)",
+      payhipPlanPro: "Pro Plan ($99/mo + 0% fee)",
+      payhipProcLabel: "Payment Processor Fee (Separate)",
+      payhipProcStripeUs: "Stripe US Standard (2.9% + $0.30)",
+      payhipProcPaypalUs: "PayPal US Standard (3.49% + $0.49)",
+      payhipProcStripeUk: "Stripe UK Standard (1.5% + £0.20)",
+      payhipProcPaypalUk: "PayPal UK Standard (2.90% + £0.30)",
+      payhipProcNone: "Payhip Fee Only (Exclude Processor)",
+      payhipMonthlyLabel: "Estimated Monthly Sales (USD, for Plan Break-Even)",
+      payhipBreakEvenTitle: "Payhip Monthly Plan Break-Even Comparison",
+      payhipBreakEvenSub: "Compares monthly Payhip platform cost assuming identical processor & tax rates (Upgrade thresholds: $966.67/mo for Plus, $3,500.00/mo for Pro)",
+      payhipRecPrefix: "Lowest-Cost Plan at This Volume:",
+      payhipSaveVsFree: "Saves vs. Free:"
     }
   },
 
@@ -374,7 +404,22 @@ window.FeeClearI18n = {
       gumDirectPaypal: "Direktlink — PayPal-Zahlung (3,49% + 0,49 $)",
       gumDiscover: "Gumroad Discover Marktplatz (30% Komplettgebühr)",
       gumHighVolLabel: "Monatsumsatz ≥ 20.000 $ (Direktgebühr sinkt auf 5% + 0,50 $)",
-      gumHighVolSub: "Reduzierte Gumroad-Stufe ab 20.000 $ Monatsumsatz"
+      gumHighVolSub: "Reduzierte Gumroad-Stufe ab 20.000 $ Monatsumsatz",
+      payhipPlanLabel: "Payhip-Tarif",
+      payhipPlanFree: "Free ($0/Monat + 5% Gebühr)",
+      payhipPlanPlus: "Plus ($29/Monat + 2% Gebühr)",
+      payhipPlanPro: "Pro ($99/Monat + 0% Gebühr)",
+      payhipProcLabel: "Zahlungsanbieter-Gebühr (separat)",
+      payhipProcStripeUs: "Stripe US Standard (2,9% + $0,30)",
+      payhipProcPaypalUs: "PayPal US Standard (3,49% + $0,49)",
+      payhipProcStripeUk: "Stripe UK Standard (1,5% + £0,20)",
+      payhipProcPaypalUk: "PayPal UK Standard (2,90% + £0,30)",
+      payhipProcNone: "Nur Payhip-Gebühr (ohne Anbieter)",
+      payhipMonthlyLabel: "Geschätzter Monatsumsatz (USD, für Tarifvergleich)",
+      payhipBreakEvenTitle: "Payhip-Tarifvergleich & Upgrade-Schwelle",
+      payhipBreakEvenSub: "Vergleicht monatliche Payhip-Plattformkosten bei gleichen Zahlungsgebühren (Schwellen: $966,67/Monat für Plus, $3.500,00/Monat für Pro)",
+      payhipRecPrefix: "Günstigster Tarif bei diesem Umsatz:",
+      payhipSaveVsFree: "Ersparnis vs. Free:"
     }
   },
 
@@ -499,7 +544,22 @@ window.FeeClearI18n = {
       gumDirectPaypal: "Enlace Directo — PayPal (3.49% + $0.49)",
       gumDiscover: "Mercado Gumroad Discover (30% Todo Incluido)",
       gumHighVolLabel: "Ventas mensuales ≥ $20,000 (Tarifa directa baja a 5% + $0.50)",
-      gumHighVolSub: "Nivel reducido oficial de Gumroad para alto volumen"
+      gumHighVolSub: "Nivel reducido oficial de Gumroad para alto volumen",
+      payhipPlanLabel: "Plan de Payhip",
+      payhipPlanFree: "Free ($0/mes + 5% comisión)",
+      payhipPlanPlus: "Plus ($29/mes + 2% comisión)",
+      payhipPlanPro: "Pro ($99/mes + 0% comisión)",
+      payhipProcLabel: "Pasarela de pago (aparte)",
+      payhipProcStripeUs: "Stripe EE. UU. (2.9% + $0.30)",
+      payhipProcPaypalUs: "PayPal EE. UU. (3.49% + $0.49)",
+      payhipProcStripeUk: "Stripe Reino Unido (1.5% + £0.20)",
+      payhipProcPaypalUk: "PayPal Reino Unido (2.90% + £0.30)",
+      payhipProcNone: "Solo comisión Payhip (sin pasarela)",
+      payhipMonthlyLabel: "Ventas mensuales estimadas (USD, punto de equilibrio)",
+      payhipBreakEvenTitle: "Comparativa de Planes Payhip y Punto de Equilibrio",
+      payhipBreakEvenSub: "Compara el costo mensual de Payhip con igual pasarela (Umbrales: $966.67/mes para Plus, $3,500.00/mes para Pro)",
+      payhipRecPrefix: "Plan más económico para este volumen:",
+      payhipSaveVsFree: "Ahorro vs. Free:"
     }
   }
 };
@@ -626,7 +686,22 @@ Object.assign(window.FeeClearI18n, {
       gumDirectPaypal: "Lien Direct — PayPal (3,49% + 0,49 $)",
       gumDiscover: "Marketplace Gumroad Discover (30% Tout Compris)",
       gumHighVolLabel: "Ventes mensuelles ≥ 20 000 $ (Tarif direct réduit à 5% + 0,50 $)",
-      gumHighVolSub: "Palier réduit officiel Gumroad à fort volume"
+      gumHighVolSub: "Palier réduit officiel Gumroad à fort volume",
+      payhipPlanLabel: "Forfait Payhip",
+      payhipPlanFree: "Free (0 $/mois + 5%)",
+      payhipPlanPlus: "Plus (29 $/mois + 2%)",
+      payhipPlanPro: "Pro (99 $/mois + 0%)",
+      payhipProcLabel: "Frais de paiement (séparés)",
+      payhipProcStripeUs: "Stripe US Standard (2,9% + 0,30 $)",
+      payhipProcPaypalUs: "PayPal US Standard (3,49% + 0,49 $)",
+      payhipProcStripeUk: "Stripe UK Standard (1,5% + 0,20 £)",
+      payhipProcPaypalUk: "PayPal UK Standard (2,90% + 0,30 £)",
+      payhipProcNone: "Frais Payhip seuls (sans processeur)",
+      payhipMonthlyLabel: "Ventes mensuelles estimées (USD, seuil de rentabilité)",
+      payhipBreakEvenTitle: "Comparateur de Forfaits Payhip (Seuil Mensuel)",
+      payhipBreakEvenSub: "Compare le coût mensuel Payhip à frais de paiement égaux (Seuils : 966,67 $/mois pour Plus, 3 500,00 $/mois pour Pro)",
+      payhipRecPrefix: "Forfait le plus avantageux :",
+      payhipSaveVsFree: "Économie vs Free :"
     }
   },
 
@@ -751,7 +826,22 @@ Object.assign(window.FeeClearI18n, {
       gumDirectPaypal: "直接リンク販売 — PayPal決済 (3.49% + $0.49)",
       gumDiscover: "Gumroad Discover 経由成約 (30% 決済費込)",
       gumHighVolLabel: "当月売上 $20,000 以上達成 (直接販売手数料 5% + $0.50)",
-      gumHighVolSub: "Gumroad公式の大口割引ティアを適用"
+      gumHighVolSub: "Gumroad公式の大口割引ティアを適用",
+      payhipPlanLabel: "Payhip プラン選択",
+      payhipPlanFree: "Free プラン ($0/月 + 5%)",
+      payhipPlanPlus: "Plus プラン ($29/月 + 2%)",
+      payhipPlanPro: "Pro プラン ($99/月 + 0%)",
+      payhipProcLabel: "決済手数料 (別途発生)",
+      payhipProcStripeUs: "Stripe 米国標準 (2.9% + $0.30)",
+      payhipProcPaypalUs: "PayPal 米国標準 (3.49% + $0.49)",
+      payhipProcStripeUk: "Stripe 英国標準 (1.5% + £0.20)",
+      payhipProcPaypalUk: "PayPal 英国標準 (2.90% + £0.30)",
+      payhipProcNone: "Payhip手数料のみ (決済費除く)",
+      payhipMonthlyLabel: "月間売上見込み (USD・プラン分岐点試算用)",
+      payhipBreakEvenTitle: "Payhip 月額プラン比較と損益分岐点",
+      payhipBreakEvenSub: "決済手数料が同条件の場合のPayhip月額費用を比較（分岐点：月商$966.67でPlus、$3,500.00でProが有利）",
+      payhipRecPrefix: "この月商での最安プラン：",
+      payhipSaveVsFree: "Free比の月間節約額："
     }
   },
 
@@ -876,7 +966,22 @@ Object.assign(window.FeeClearI18n, {
       gumDirectPaypal: "Link Direto — PayPal (3,49% + US$0,49)",
       gumDiscover: "Marketplace Gumroad Discover (30% Tudo Incluso)",
       gumHighVolLabel: "Vendas mensais ≥ US$20.000 (Taxa direta cai para 5% + US$0,50)",
-      gumHighVolSub: "Faixa reduzida oficial do Gumroad no mês"
+      gumHighVolSub: "Faixa reduzida oficial do Gumroad no mês",
+      payhipPlanLabel: "Plano Payhip",
+      payhipPlanFree: "Free ($0/mês + 5%)",
+      payhipPlanPlus: "Plus ($29/mês + 2%)",
+      payhipPlanPro: "Pro ($99/mês + 0%)",
+      payhipProcLabel: "Taxa do processador (separada)",
+      payhipProcStripeUs: "Stripe EUA Padrão (2,9% + $0,30)",
+      payhipProcPaypalUs: "PayPal EUA Padrão (3,49% + $0,49)",
+      payhipProcStripeUk: "Stripe Reino Unido (1,5% + £0,20)",
+      payhipProcPaypalUk: "PayPal Reino Unido (2,90% + £0,30)",
+      payhipProcNone: "Apenas taxa Payhip (sem gateway)",
+      payhipMonthlyLabel: "Vendas mensais estimadas (USD, ponto de equilíbrio)",
+      payhipBreakEvenTitle: "Comparativo de Planos Payhip e Ponto de Equilíbrio",
+      payhipBreakEvenSub: "Compara o custo mensal do Payhip com taxas de gateway iguais (Limites: $966,67/mês para Plus, $3.500,00/mês para Pro)",
+      payhipRecPrefix: "Plano mais econômico neste volume:",
+      payhipSaveVsFree: "Economia vs. Free:"
     }
   }
 });

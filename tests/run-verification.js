@@ -296,6 +296,47 @@ runCase(
   }
 );
 
+// TC-14: Payhip Per-Order Fees (Free/Plus/Pro + Stripe US) & Monthly Plan Break-Even Thresholds ($966.67 / $3,500)
+runCase(
+  "TC-14",
+  "Payhip Per-Order Fees & Free/Plus/Pro Monthly Break-Even Solver",
+  "$50 USD Payhip order (+ US Stripe 2.9% + $0.30) across Free (5%), Plus (2%), Pro (0%) + Plan Break-Even checks",
+  "payhip.com/pricing: $50 Free = $2.50+$1.75=$4.25 -> $45.75; Plus = $1.00+$1.75=$2.75 -> $47.25; Pro = $1.75 -> $48.25; Break-even Free/Plus = $966.67/mo, Plus/Pro = $3,500/mo",
+  {
+    freePayout: 45.75,
+    plusPayout: 47.25,
+    proPayout: 48.25,
+    recAt500: "free",
+    recAt96667: "plus",
+    recAt1500: "plus",
+    savingsAt1500: 16.00,
+    recAt3500: "pro",
+    savingsAt5000: 151.00
+  },
+  () => {
+    const base = { platform: "payhip", sellerCountry: "US", saleCurrency: "USD", settlementCurrency: "USD", payoutCurrency: "USD", salePrice: 50, itemCost: 0, payhipProcessor: "stripe_us", usdRates: fixedRates };
+    const rFree = Engine.evaluateOrder(Object.assign({}, base, { payhipPlan: "free" }));
+    const rPlus = Engine.evaluateOrder(Object.assign({}, base, { payhipPlan: "plus" }));
+    const rPro = Engine.evaluateOrder(Object.assign({}, base, { payhipPlan: "pro" }));
+    const p500 = Engine.comparePayhipPlans(500);
+    const p966 = Engine.comparePayhipPlans(966.67);
+    const p1500 = Engine.comparePayhipPlans(1500);
+    const p3500 = Engine.comparePayhipPlans(3500);
+    const p5000 = Engine.comparePayhipPlans(5000);
+    return {
+      freePayout: rFree.estimatedBankPayout,
+      plusPayout: rPlus.estimatedBankPayout,
+      proPayout: rPro.estimatedBankPayout,
+      recAt500: p500.recommendedPlan,
+      recAt96667: p966.recommendedPlan,
+      recAt1500: p1500.recommendedPlan,
+      savingsAt1500: p1500.savingsVsFreeUsd,
+      recAt3500: p3500.recommendedPlan,
+      savingsAt5000: p5000.savingsVsFreeUsd
+    };
+  }
+);
+
 // Security & Version Validation Checks
 {
   const xssAttempt = {
@@ -394,7 +435,8 @@ const expectedSlugs = [
   "en-us/paypal-fee-calculator",
   "en-gb/paypal-fee-calculator",
   "en/fiverr-fee-calculator",
-  "en/gumroad-fee-calculator"
+  "en/gumroad-fee-calculator",
+  "en/payhip-fee-calculator"
 ];
 const seenTitles = new Set();
 const seenDescs = new Set();

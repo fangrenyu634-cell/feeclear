@@ -88,6 +88,9 @@
       <button type="button" class="tab-btn" role="tab" id="tab-gumroad" aria-selected="false" aria-controls="calc-workspace" data-platform="gumroad" tabindex="-1">
         <span class="dot" style="background:#ec4899"></span> Gumroad
       </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-payhip" aria-selected="false" aria-controls="calc-workspace" data-platform="payhip" tabindex="-1">
+        <span class="dot" style="background:#8b5cf6"></span> Payhip
+      </button>
     </div>
 
     <!-- Region & Two-Stage Currency Pipeline Bar -->
@@ -393,6 +396,9 @@
           </div>
         </div>
 
+        <!-- Payhip Monthly Plan Upgrade & Break-Even Box (shown when platform === 'payhip') -->
+        <div id="payhipPlanBox" class="payhip-plan-box" style="display:none;"></div>
+
         <!-- Copy & Share Actions -->
         <div class="action-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
           <button type="button" class="btn-action" id="copyBtn" data-i18n="copyBtn">Copy Breakdown</button>
@@ -531,7 +537,7 @@
       </div>
 
       <div class="seo-prose-card">
-        <h2>2. Step-by-Step Worked Example (Engine v2026.11.27-v2.2)</h2>
+        <h2>2. Step-by-Step Worked Example (Engine v2026.12.15-v2.3)</h2>
         <p>
           Suppose you process an order with item price <strong>$125.00 USD</strong>
           
@@ -560,6 +566,7 @@
         </ul>
         <h3>Revision Log</h3>
         <ul>
+          <li><strong>2026-12-15 (v2.3):</strong> Added Payhip per-order fee calculator and interactive Free ($0 + 5%) vs. Plus ($29 + 2%) vs. Pro ($99 + 0%) monthly plan break-even solver ($966.67/mo and $3,500/mo thresholds).</li>
           <li><strong>2026-11-27 (v2.2):</strong> Added Stripe settlement-currency minimum charge floor ($0.50 USD / £0.30 GBP), verified UK Stripe card tiers (2.8% Premium UK, 3.15% Intl), two-stage settlement FX, and 3-stage bank payout vs. order profit split.</li>
         </ul>
       </div>
@@ -603,6 +610,10 @@
       <a class="hub-link-card" href="../../en/gumroad-fee-calculator/">
         <strong>Gumroad Fee Calculator</strong>
         <span>10%+$0.50 Direct vs 5% High-Volume vs 30% Discover marketplace</span>
+      </a>
+      <a class="hub-link-card" href="../../en/payhip-fee-calculator/">
+        <strong>Payhip Fee &amp; Plan Break-Even Calculator</strong>
+        <span>Free (5%) vs Plus ($29 + 2%) vs Pro ($99 + 0%): $966.67 &amp; $3,500 break-evens</span>
       </a>
       </div>
     </section>
