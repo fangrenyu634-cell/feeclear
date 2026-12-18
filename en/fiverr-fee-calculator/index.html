@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fiverr Seller Commission, Batch Payout &amp; Custom Quote Calculator (2026) — FeeClear</title>
-  <meta name="description" content="Calculate Fiverr&#39;s flat 20% seller commission, amortize $1/$3 withdrawal fees across combined payout batches, model USD-to-local bank FX, and reverse-calculate what to quote to net $100." />
+  <title>Fiverr Fee Calculator: 20% Commission, Net Earnings &amp; Payout (2026) — FeeClear</title>
+  <meta name="description" content="Fiverr Fee Calculator: what you keep after the 20% commission — $80 on a $100 gig — plus buyer fees, payout fees and the quote to net your target." />
   <link rel="canonical" href="https://feeclear.pages.dev/en/fiverr-fee-calculator/" />
   <link rel="alternate" hreflang="en" href="https://feeclear.pages.dev/en/fiverr-fee-calculator/" />
   <link rel="alternate" hreflang="x-default" href="https://feeclear.pages.dev/en/fiverr-fee-calculator/" />
-  <meta property="og:title" content="Fiverr Seller Commission, Batch Payout &amp; Custom Quote Calculator (2026) — FeeClear" />
-  <meta property="og:description" content="Calculate Fiverr&#39;s flat 20% seller commission, amortize $1/$3 withdrawal fees across combined payout batches, model USD-to-local bank FX, and reverse-calculate what to quote to net $100." />
+  <meta property="og:title" content="Fiverr Fee Calculator: 20% Commission, Net Earnings &amp; Payout (2026) — FeeClear" />
+  <meta property="og:description" content="Fiverr Fee Calculator: what you keep after the 20% commission — $80 on a $100 gig — plus buyer fees, payout fees and the quote to net your target." />
   <meta property="og:url" content="https://feeclear.pages.dev/en/fiverr-fee-calculator/" />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="../../styles.css" />
@@ -58,8 +58,8 @@
 
     <section class="hero">
       <div class="pill" data-i18n="heroPill">Verified US &amp; UK Rules · Two-Stage FX · Split Payout vs. Profit</div>
-      <h1 id="page-heading">Fiverr Seller 20% Commission &amp; Reverse Quote Calculator</h1>
-      <p id="page-subtitle">See your exact net earnings after Fiverr&#39;s 20% cut, batch-amortized withdrawal fees ($0 PayPal / $1 Bank Transfer / $3 Revenue Card), and local currency payout conversion.</p>
+      <h1 id="page-heading">Fiverr Fee Calculator — Net Earnings After the 20% Commission</h1>
+      <p id="page-subtitle">Fiverr keeps 20% of every order — on a $100 gig you keep $80.00, and the buyer pays $109.00 including their service fee. This calculator shows your exact net earnings after the 20% commission, batch withdrawal fees ($0 PayPal / $1–$3 bank transfer via Payoneer / $3 Payoneer account), and currency conversion to your bank account.</p>
     </section>
 
     <!-- Rule Version Compatibility Warning Banner -->
@@ -473,7 +473,7 @@
               <tr>
                 <td><strong>Fiverr (US/UK)</strong></td>
                 <td>20%</td>
-                <td>$0 PayPal / $1 Bank / $3 Card (batch)</td>
+                <td>$0 PayPal / $1–$3 Bank Transfer via Payoneer / $3 Payoneer Account (batch)</td>
               </tr>
               <tr>
                 <td><strong>Stripe (US)</strong></td>
@@ -519,6 +519,30 @@
           <h3 data-i18n="faq3Q">Privacy &amp; Third-Party Requests</h3>
           <p data-i18n="faq3A">Your prices, costs, and saved scenarios stay locally in your browser. Live FX requests connect directly to public exchange-rate endpoints.</p>
         </div>
+        <div class="faq-item">
+          <h3>How much does Fiverr take from sellers?</h3>
+          <p>Fiverr keeps a flat 20% of every order, Gig Extra, custom offer and tip; you earn 80% of the purchase amount in your USD earnings balance. Withdrawal fees are separate and depend on the payout method.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What do I keep on a $100 Fiverr gig?</h3>
+          <p>You keep $80.00 and Fiverr keeps $20.00. The buyer pays $109.00 in total: the $100 gig price plus a $9.00 service fee ($5.50 + $3.50).</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I price a gig to net $100 after Fiverr fees?</h3>
+          <p>Divide your target by 0.8. To net $100 you quote $125.00 before withdrawal fees; with a $1 USD-wire bank-transfer fee spread over 5 orders, quote $125.25. The reverse solver on this page does this with your exact settings.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does Fiverr take a cut of tips and Gig Extras?</h3>
+          <p>Yes. The 80% earnings rule covers the full purchase amount including Gig Extras and tips, so a $10 tip credits you $8.00.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What service fee does the buyer pay on Fiverr?</h3>
+          <p>Buyers pay a standard service fee of 5.5% of the purchase amount, plus $3.50 on orders under $200, added at checkout. Each payment carries its own service fee, and none of it reduces your 80% share.</p>
+        </div>
+        <div class="faq-item">
+          <h3>When can I withdraw my Fiverr earnings?</h3>
+          <p>Completed-order earnings go through a clearing period before they become withdrawable; eligible sellers can skip clearing with Early Payout for a 1% fee on the clearing amount. Withdrawal fees are per withdrawal, not per order: $0 PayPal, $3 to a Payoneer account, and bank transfer via Payoneer is $1 for a USD wire or $3 in local currency. This calculator spreads whichever fee you select across one payout batch.</p>
+        </div>
       </div>
     </section>
     
@@ -528,12 +552,34 @@
         <h2>1. Applicable Scope &amp; Coverage Boundaries</h2>
         <ul>
           <li>Applies to Fiverr freelancer orders, gig extras, custom offers, and tips (all subject to Fiverr&#39;s flat 20% seller commission; seller retains 80% in USD earnings balance).</li>
-          <li>Amortizes withdrawal fees ($0 PayPal / $1 Payoneer Bank Transfer / $3 Fiverr Revenue Card) across the number of orders withdrawn in a single payout batch rather than over-deducting per order.</li>
+          <li>Amortizes withdrawal fees ($0 PayPal / $1–$3 Payoneer Bank Transfer / $3 Payoneer Account) across the number of orders withdrawn in a single payout batch rather than over-deducting per order.</li>
           <li>Supports Stage-2 payout currency conversion (spread % + fixed wire/FX fee) for freelancers withdrawing USD earnings into EUR, GBP, CNY, INR, or BRL bank accounts.</li>
           <li>Note: Buyer-side service fees (5.5% + small-order fee paid by the client at checkout) do not reduce your quoted gig price and are excluded from seller deductions.</li>
         </ul>
         <h3>Verified Calculation Formula</h3>
         <div class="formula-box">Fiverr Withdrawable USD = 80% × Order Price − (Batch Withdrawal Fee / Orders per Payout)  |  Quote to Net $100 (at $0 withdrawal) = $125.00 USD</div>
+        <h3>Fiverr Fees at Common Order Prices</h3>
+        <div class="table-scroll-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order price</th>
+                <th>You keep (80%)</th>
+                <th>Buyer service fee</th>
+                <th>Buyer pays</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>$20</strong></td><td>$16.00</td><td>$4.60</td><td>$24.60</td></tr>
+              <tr><td><strong>$50</strong></td><td>$40.00</td><td>$6.25</td><td>$56.25</td></tr>
+              <tr><td><strong>$100</strong></td><td>$80.00</td><td>$9.00</td><td>$109.00</td></tr>
+              <tr><td><strong>$200</strong></td><td>$160.00</td><td>$11.00</td><td>$211.00</td></tr>
+              <tr><td><strong>$500</strong></td><td>$400.00</td><td>$27.50</td><td>$527.50</td></tr>
+              <tr><td><strong>$1000</strong></td><td>$800.00</td><td>$55.00</td><td>$1055.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-top:8px;">Buyer service fee = 5.5% of the order price, plus $3.50 on orders under $200; taxes excluded. Table assumes one payment — extras or tips paid separately carry their own service fee. Rates verified 2026-12-18 against the Fiverr Help Center.</p>
       </div>
 
       <div class="seo-prose-card">
@@ -561,11 +607,12 @@
       <div class="seo-prose-card">
         <h2>3. Official Sources, Verification Date &amp; Revision Log</h2>
         <ul>
-          <li><a href="https://help.fiverr.com/hc/en-us/articles/9234443621137-Your-earnings-page" target="_blank" rel="noopener noreferrer">Fiverr Earnings Policy ↗</a> (Verified 2026-11-27)</li><li><a href="https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods" target="_blank" rel="noopener noreferrer">Fiverr Withdrawal Methods ↗</a> (Verified 2026-11-27)</li>
+          <li><a href="https://help.fiverr.com/hc/en-us/articles/9234443621137-Your-earnings-page" target="_blank" rel="noopener noreferrer">Fiverr Earnings Policy ↗</a> (Verified 2026-12-18)</li><li><a href="https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods" target="_blank" rel="noopener noreferrer">Fiverr Withdrawal Methods ↗</a> (Verified 2026-12-18)</li><li><a href="https://help.fiverr.com/hc/en-us/articles/360050216133-Paying-for-orders-extras-or-custom-offers" target="_blank" rel="noopener noreferrer">Fiverr Help Center: Paying for orders, extras, or custom offers ↗</a> (Verified 2026-12-18)</li><li><a href="https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method" target="_blank" rel="noopener noreferrer">Fiverr Help Center: Setting up Payoneer as a payout method ↗</a> (Verified 2026-12-18)</li>
           
         </ul>
         <h3>Revision Log</h3>
         <ul>
+          <li><strong>2026-12-18:</strong> Retitled to Fiverr Fee Calculator, added $100 worked anchor, common-price table and Fiverr-specific FAQ; corrected the $3 withdrawal label from Revenue Card to Payoneer account (Revenue Card discontinued Dec 2022, existing cardholders only) and re-verified Fiverr rates against the Help Center on 2026-12-18. No fee values or calculation changes.</li>
           <li><strong>2026-12-15 (v2.3):</strong> Added Payhip per-order fee calculator and interactive Free ($0 + 5%) vs. Plus ($29 + 2%) vs. Pro ($99 + 0%) monthly plan break-even solver ($966.67/mo and $3,500/mo thresholds).</li>
           <li><strong>2026-11-27 (v2.2):</strong> Added Stripe settlement-currency minimum charge floor ($0.50 USD / £0.30 GBP), verified UK Stripe card tiers (2.8% Premium UK, 3.15% Intl), two-stage settlement FX, and 3-stage bank payout vs. order profit split.</li>
         </ul>
@@ -604,7 +651,7 @@
         <span>2.90% Commercial + £0.30 + EEA (1.29%) / ROW (1.99%) surcharges</span>
       </a>
       <a class="hub-link-card" href="../../en/fiverr-fee-calculator/">
-        <strong>Fiverr Commission Calculator</strong>
+        <strong>Fiverr Fee Calculator — 20% Commission &amp; Net Payout</strong>
         <span>20% commission, batch withdrawal amortization &amp; quote solver</span>
       </a>
       <a class="hub-link-card" href="../../en/gumroad-fee-calculator/">
@@ -630,7 +677,7 @@
     </p>
   </footer>
 
-  <script>window.FEECLEAR_PAGE_CONFIG = {"lang":"en","platform":"fiverr","sellerCountry":"US","saleCurrency":"USD","settlementCurrency":"USD","payoutCurrency":"USD","defaults":{"salePrice":100,"itemCost":0,"fiverrWithdrawMethod":"none","fiverrOrdersPerBatch":1,"reverseTarget":100},"pageSlug":"en/fiverr-fee-calculator","lockInitialHeading":true,"heading":"Fiverr Seller 20% Commission & Reverse Quote Calculator","subtitle":"See your exact net earnings after Fiverr's 20% cut, batch-amortized withdrawal fees ($0 PayPal / $1 Bank Transfer / $3 Revenue Card), and local currency payout conversion."};</script>
+  <script>window.FEECLEAR_PAGE_CONFIG = {"lang":"en","platform":"fiverr","sellerCountry":"US","saleCurrency":"USD","settlementCurrency":"USD","payoutCurrency":"USD","defaults":{"salePrice":100,"itemCost":0,"fiverrWithdrawMethod":"none","fiverrOrdersPerBatch":1,"reverseTarget":100},"pageSlug":"en/fiverr-fee-calculator","lockInitialHeading":true,"heading":"Fiverr Fee Calculator — Net Earnings After the 20% Commission","subtitle":"Fiverr keeps 20% of every order — on a $100 gig you keep $80.00, and the buyer pays $109.00 including their service fee. This calculator shows your exact net earnings after the 20% commission, batch withdrawal fees ($0 PayPal / $1–$3 bank transfer via Payoneer / $3 Payoneer account), and currency conversion to your bank account."};</script>
   <script src="../../fees-engine.js"></script>
   <script src="../../i18n.js"></script>
   <script src="../../app.js"></script>

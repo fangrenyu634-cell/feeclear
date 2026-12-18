@@ -17,6 +17,8 @@ const cliOriginArg = process.argv.find((a) => a.indexOf("--site-origin=") === 0)
 const rawOrigin = cliOriginArg ? cliOriginArg.slice("--site-origin=".length) : (process.env.SITE_ORIGIN || "https://feeclear.pages.dev");
 const SITE_ORIGIN = rawOrigin.trim().replace(/\/+$/, "");
 const VERIFIED_DATE = "2026-11-27";
+const _now = new Date();
+const BUILD_TODAY = `${_now.getFullYear()}-${String(_now.getMonth() + 1).padStart(2, "0")}-${String(_now.getDate()).padStart(2, "0")}`;
 
 const buildRates = {
   USD: 1, GBP: 0.76, EUR: 0.91, CNY: 6.66, JPY: 159,
@@ -199,12 +201,12 @@ const PAGES = [
     hreflang: "en",
     altSlug: null,
     altHreflang: null,
-    hubTitle: "Fiverr Commission Calculator",
+    hubTitle: "Fiverr Fee Calculator — 20% Commission & Net Payout",
     hubDesc: "20% commission, batch withdrawal amortization & quote solver",
-    title: "Fiverr Seller Commission, Batch Payout & Custom Quote Calculator (2026) — FeeClear",
-    description: "Calculate Fiverr's flat 20% seller commission, amortize $1/$3 withdrawal fees across combined payout batches, model USD-to-local bank FX, and reverse-calculate what to quote to net $100.",
-    h1: "Fiverr Seller 20% Commission & Reverse Quote Calculator",
-    subtitle: "See your exact net earnings after Fiverr's 20% cut, batch-amortized withdrawal fees ($0 PayPal / $1 Bank Transfer / $3 Revenue Card), and local currency payout conversion.",
+    title: "Fiverr Fee Calculator: 20% Commission, Net Earnings & Payout (2026) — FeeClear",
+    description: "Fiverr Fee Calculator: what you keep after the 20% commission — $80 on a $100 gig — plus buyer fees, payout fees and the quote to net your target.",
+    h1: "Fiverr Fee Calculator — Net Earnings After the 20% Commission",
+    subtitle: "Fiverr keeps 20% of every order — on a $100 gig you keep $80.00, and the buyer pays $109.00 including their service fee. This calculator shows your exact net earnings after the 20% commission, batch withdrawal fees ($0 PayPal / $1–$3 bank transfer via Payoneer / $3 Payoneer account), and currency conversion to your bank account.",
     config: {
       lang: "en", platform: "fiverr", sellerCountry: "US",
       saleCurrency: "USD", settlementCurrency: "USD", payoutCurrency: "USD",
@@ -212,11 +214,68 @@ const PAGES = [
     },
     scopeItems: [
       "Applies to Fiverr freelancer orders, gig extras, custom offers, and tips (all subject to Fiverr's flat 20% seller commission; seller retains 80% in USD earnings balance).",
-      "Amortizes withdrawal fees ($0 PayPal / $1 Payoneer Bank Transfer / $3 Fiverr Revenue Card) across the number of orders withdrawn in a single payout batch rather than over-deducting per order.",
+      "Amortizes withdrawal fees ($0 PayPal / $1–$3 Payoneer Bank Transfer / $3 Payoneer Account) across the number of orders withdrawn in a single payout batch rather than over-deducting per order.",
       "Supports Stage-2 payout currency conversion (spread % + fixed wire/FX fee) for freelancers withdrawing USD earnings into EUR, GBP, CNY, INR, or BRL bank accounts.",
       "Note: Buyer-side service fees (5.5% + small-order fee paid by the client at checkout) do not reduce your quoted gig price and are excluded from seller deductions."
     ],
     formulaText: "Fiverr Withdrawable USD = 80% × Order Price − (Batch Withdrawal Fee / Orders per Payout)  |  Quote to Net $100 (at $0 withdrawal) = $125.00 USD",
+    quickTable: {
+      title: "Fiverr Fees at Common Order Prices",
+      headers: ["Order price", "You keep (80%)", "Buyer service fee", "Buyer pays"],
+      rows: [
+        ["$20", "$16.00", "$4.60", "$24.60"],
+        ["$50", "$40.00", "$6.25", "$56.25"],
+        ["$100", "$80.00", "$9.00", "$109.00"],
+        ["$200", "$160.00", "$11.00", "$211.00"],
+        ["$500", "$400.00", "$27.50", "$527.50"],
+        ["$1000", "$800.00", "$55.00", "$1055.00"]
+      ],
+      note: "Buyer service fee = 5.5% of the order price, plus $3.50 on orders under $200; taxes excluded. Table assumes one payment — extras or tips paid separately carry their own service fee. Rates verified 2026-12-18 against the Fiverr Help Center."
+    },
+    extraFaqItems: [
+      {
+        q: "How much does Fiverr take from sellers?",
+        a: "Fiverr keeps a flat 20% of every order, Gig Extra, custom offer and tip; you earn 80% of the purchase amount in your USD earnings balance. Withdrawal fees are separate and depend on the payout method."
+      },
+      {
+        q: "What do I keep on a $100 Fiverr gig?",
+        a: "You keep $80.00 and Fiverr keeps $20.00. The buyer pays $109.00 in total: the $100 gig price plus a $9.00 service fee ($5.50 + $3.50)."
+      },
+      {
+        q: "How do I price a gig to net $100 after Fiverr fees?",
+        a: "Divide your target by 0.8. To net $100 you quote $125.00 before withdrawal fees; with a $1 USD-wire bank-transfer fee spread over 5 orders, quote $125.25. The reverse solver on this page does this with your exact settings."
+      },
+      {
+        q: "Does Fiverr take a cut of tips and Gig Extras?",
+        a: "Yes. The 80% earnings rule covers the full purchase amount including Gig Extras and tips, so a $10 tip credits you $8.00."
+      },
+      {
+        q: "What service fee does the buyer pay on Fiverr?",
+        a: "Buyers pay a standard service fee of 5.5% of the purchase amount, plus $3.50 on orders under $200, added at checkout. Each payment carries its own service fee, and none of it reduces your 80% share."
+      },
+      {
+        q: "When can I withdraw my Fiverr earnings?",
+        a: "Completed-order earnings go through a clearing period before they become withdrawable; eligible sellers can skip clearing with Early Payout for a 1% fee on the clearing amount. Withdrawal fees are per withdrawal, not per order: $0 PayPal, $3 to a Payoneer account, and bank transfer via Payoneer is $1 for a USD wire or $3 in local currency. This calculator spreads whichever fee you select across one payout batch."
+      }
+    ],
+    verifiedDateOverride: "2026-12-18",
+    extraOfficialSources: [
+      {
+        label: "Fiverr Help Center: Paying for orders, extras, or custom offers",
+        url: "https://help.fiverr.com/hc/en-us/articles/360050216133-Paying-for-orders-extras-or-custom-offers"
+      },
+      {
+        label: "Fiverr Help Center: Setting up Payoneer as a payout method",
+        url: "https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method"
+      }
+    ],
+    extraRevisionLogs: [
+      {
+        date: BUILD_TODAY,
+        text: "Retitled to Fiverr Fee Calculator, added $100 worked anchor, common-price table and Fiverr-specific FAQ; corrected the $3 withdrawal label from Revenue Card to Payoneer account (Revenue Card discontinued Dec 2022, existing cardholders only) and re-verified Fiverr rates against the Help Center on 2026-12-18. No fee values or calculation changes."
+      }
+    ],
+    lastmod: BUILD_TODAY,
     exampleParams: { platform: "fiverr", sellerCountry: "US", saleCurrency: "USD", settlementCurrency: "USD", payoutCurrency: "USD", salePrice: 125, itemCost: 0, fiverrWithdrawMethod: "bank_payoneer", fiverrOrdersPerBatch: 5, usdRates: buildRates },
     reverseExampleTarget: 100
   },
@@ -303,9 +362,31 @@ function renderWorkedExampleAndMethodology(page) {
     `<li><strong>${esc(f.detail)}:</strong> -${esc(fmtCurr(f.amount, ex.saleCurrency))}</li>`
   ).join("");
 
-  const srcLinks = srcMeta.links.map((l) =>
-    `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a> (Verified ${VERIFIED_DATE})</li>`
+  const sourceVerifiedDate = page.verifiedDateOverride || VERIFIED_DATE;
+  const allSrcLinks = srcMeta.links.concat(page.extraOfficialSources || []);
+  const srcLinks = allSrcLinks.map((l) =>
+    `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a> (Verified ${esc(sourceVerifiedDate)})</li>`
   ).join("");
+
+  const quickTableHtml = page.quickTable ? `
+        <h3>${esc(page.quickTable.title)}</h3>
+        <div class="table-scroll-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                ${page.quickTable.headers.map((h) => `<th>${esc(h)}</th>`).join("\n                ")}
+              </tr>
+            </thead>
+            <tbody>
+              ${page.quickTable.rows.map((r) => `<tr>${r.map((cell, idx) => idx === 0 ? `<td><strong>${esc(cell)}</strong></td>` : `<td>${esc(cell)}</td>`).join("")}</tr>`).join("\n              ")}
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-top:8px;">${esc(page.quickTable.note)}</p>` : "";
+
+  const extraRevHtml = (page.extraRevisionLogs || []).map((entry) =>
+    `<li><strong>${esc(entry.date)}:</strong> ${esc(entry.text)}</li>`
+  ).join("\n          ");
 
   return `
     <article class="seo-article" id="methodology">
@@ -315,7 +396,7 @@ function renderWorkedExampleAndMethodology(page) {
           ${page.scopeItems.map((item) => `<li>${esc(item)}</li>`).join("\n          ")}
         </ul>
         <h3>Verified Calculation Formula</h3>
-        <div class="formula-box">${esc(page.formulaText)}</div>
+        <div class="formula-box">${esc(page.formulaText)}</div>${quickTableHtml}
       </div>
 
       <div class="seo-prose-card">
@@ -348,7 +429,7 @@ function renderWorkedExampleAndMethodology(page) {
         </ul>
         <h3>Revision Log</h3>
         <ul>
-          <li><strong>2026-12-15 (v2.3):</strong> Added Payhip per-order fee calculator and interactive Free ($0 + 5%) vs. Plus ($29 + 2%) vs. Pro ($99 + 0%) monthly plan break-even solver ($966.67/mo and $3,500/mo thresholds).</li>
+          ${extraRevHtml ? extraRevHtml + "\n          " : ""}<li><strong>2026-12-15 (v2.3):</strong> Added Payhip per-order fee calculator and interactive Free ($0 + 5%) vs. Plus ($29 + 2%) vs. Pro ($99 + 0%) monthly plan break-even solver ($966.67/mo and $3,500/mo thresholds).</li>
           <li><strong>${VERIFIED_DATE} (v2.2):</strong> Added Stripe settlement-currency minimum charge floor ($0.50 USD / £0.30 GBP), verified UK Stripe card tiers (2.8% Premium UK, 3.15% Intl), two-stage settlement FX, and 3-stage bank payout vs. order profit split.</li>
         </ul>
       </div>
@@ -406,10 +487,21 @@ PAGES.forEach((page) => {
     hreflangTags += `\n  <link rel="alternate" hreflang="x-default" href="${esc(canonicalUrl)}" />`;
   }
 
-  // Pre-set static H1 & subtitle in the HTML core
-  const customizedCore = calculatorCoreInner
+  // Pre-set static H1 & subtitle in the HTML core (+ page-specific extra FAQ items if configured)
+  let customizedCore = calculatorCoreInner
     .replace(/<h1 id="page-heading">[\s\S]*?<\/h1>/, `<h1 id="page-heading">${esc(page.h1)}</h1>`)
     .replace(/<p id="page-subtitle">[\s\S]*?<\/p>/, `<p id="page-subtitle">${esc(page.subtitle)}</p>`);
+
+  if (page.extraFaqItems && page.extraFaqItems.length > 0) {
+    const extraFaqHtml = page.extraFaqItems.map((item) => `        <div class="faq-item">
+          <h3>${esc(item.q)}</h3>
+          <p>${esc(item.a)}</p>
+        </div>`).join("\n");
+    customizedCore = customizedCore.replace(
+      /(<div class="seo-card" id="faq">[\s\S]*?)(      <\/div>\s*<\/section>)/,
+      (_, p1, p2) => `${p1}${extraFaqHtml}\n${p2}`
+    );
+  }
 
   const pageConfigJson = JSON.stringify(Object.assign({}, page.config, {
     pageSlug: page.slug,
@@ -537,14 +629,14 @@ const html404 = `<!DOCTYPE html>
 fs.writeFileSync(path.join(ROOT_DIR, "404.html"), html404, "utf8");
 
 // Generate sitemap.xml
-const sitemapUrls = [
-  `${SITE_ORIGIN}/`,
-  ...PAGES.map((p) => `${SITE_ORIGIN}/${p.slug}/`),
-  `${SITE_ORIGIN}/privacy`
+const sitemapEntries = [
+  { url: `${SITE_ORIGIN}/`, lastmod: "2026-12-15" },
+  ...PAGES.map((p) => ({ url: `${SITE_ORIGIN}/${p.slug}/`, lastmod: p.lastmod || "2026-12-15" })),
+  { url: `${SITE_ORIGIN}/privacy`, lastmod: "2026-12-15" }
 ];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls.map((u) => `  <url>\n    <loc>${esc(u)}</loc>\n    <lastmod>2026-12-15</lastmod>\n  </url>`).join("\n")}
+${sitemapEntries.map((entry) => `  <url>\n    <loc>${esc(entry.url)}</loc>\n    <lastmod>${esc(entry.lastmod)}</lastmod>\n  </url>`).join("\n")}
 </urlset>
 `;
 fs.writeFileSync(path.join(ROOT_DIR, "sitemap.xml"), sitemapXml, "utf8");
