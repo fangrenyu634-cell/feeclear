@@ -58,7 +58,7 @@
     currency: Object.keys(CURRENCIES),
     payoutFxMode: ["spread_fee", "custom_rate"],
     etsyOffsiteTier: ["none", "15", "12"],
-    fiverrWithdrawMethod: ["none", "bank_payoneer", "revenue_card"],
+    fiverrWithdrawMethod: ["none", "bank_payoneer", "bank_payoneer_local", "revenue_card"],
     stripeUkCardTier: ["domestic_std", "domestic_prem", "eea", "intl"],
     paypalUsMethod: ["checkout", "standard_card"],
     paypalUsFxRule: ["balance_3", "tx_4", "custom"],
@@ -748,6 +748,7 @@
       const batchSize = clampInt(params.fiverrOrdersPerBatch, 1, 9999, 1);
       let batchFeeUsd = 0;
       if (params.fiverrWithdrawMethod === "bank_payoneer") batchFeeUsd = 1.00;
+      if (params.fiverrWithdrawMethod === "bank_payoneer_local") batchFeeUsd = 3.00;
       if (params.fiverrWithdrawMethod === "revenue_card") batchFeeUsd = 3.00;
       if (batchFeeUsd > 0) {
         withdrawalFeeInSettle = roundMoney(convertByUsdMap(batchFeeUsd / batchSize, "USD", settleCurr, usdRates), settleCurr);

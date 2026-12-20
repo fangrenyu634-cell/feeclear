@@ -17,8 +17,7 @@ const cliOriginArg = process.argv.find((a) => a.indexOf("--site-origin=") === 0)
 const rawOrigin = cliOriginArg ? cliOriginArg.slice("--site-origin=".length) : (process.env.SITE_ORIGIN || "https://feeclear.pages.dev");
 const SITE_ORIGIN = rawOrigin.trim().replace(/\/+$/, "");
 const VERIFIED_DATE = "2026-11-27";
-const _now = new Date();
-const BUILD_TODAY = `${_now.getFullYear()}-${String(_now.getMonth() + 1).padStart(2, "0")}-${String(_now.getDate()).padStart(2, "0")}`;
+const FIVERR_PAYOUT_REVISION_DATE = "2026-12-20";
 
 const buildRates = {
   USD: 1, GBP: 0.76, EUR: 0.91, CNY: 6.66, JPY: 159,
@@ -266,16 +265,21 @@ const PAGES = [
       },
       {
         label: "Fiverr Help Center: Setting up Payoneer as a payout method",
+        verifiedDate: FIVERR_PAYOUT_REVISION_DATE,
         url: "https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method"
       }
     ],
     extraRevisionLogs: [
       {
-        date: BUILD_TODAY,
+        date: FIVERR_PAYOUT_REVISION_DATE,
+        text: "Added local-currency bank transfers via Payoneer at $3 per withdrawal batch. Verified the $3 local-currency fee and $1 USD wire fee against the Fiverr Help Center. No other rates changed."
+      },
+      {
+        date: "2026-12-18",
         text: "Retitled to Fiverr Fee Calculator, added $100 worked anchor, common-price table and Fiverr-specific FAQ; corrected the $3 withdrawal label from Revenue Card to Payoneer account (Revenue Card discontinued Dec 2022, existing cardholders only) and re-verified Fiverr rates against the Help Center on 2026-12-18. No fee values or calculation changes."
       }
     ],
-    lastmod: BUILD_TODAY,
+    lastmod: FIVERR_PAYOUT_REVISION_DATE,
     exampleParams: { platform: "fiverr", sellerCountry: "US", saleCurrency: "USD", settlementCurrency: "USD", payoutCurrency: "USD", salePrice: 125, itemCost: 0, fiverrWithdrawMethod: "bank_payoneer", fiverrOrdersPerBatch: 5, usdRates: buildRates },
     reverseExampleTarget: 100
   },
@@ -365,7 +369,7 @@ function renderWorkedExampleAndMethodology(page) {
   const sourceVerifiedDate = page.verifiedDateOverride || VERIFIED_DATE;
   const allSrcLinks = srcMeta.links.concat(page.extraOfficialSources || []);
   const srcLinks = allSrcLinks.map((l) =>
-    `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a> (Verified ${esc(sourceVerifiedDate)})</li>`
+    `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a> (Verified ${esc(l.verifiedDate || sourceVerifiedDate)})</li>`
   ).join("");
 
   const quickTableHtml = page.quickTable ? `

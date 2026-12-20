@@ -646,14 +646,13 @@
           container.appendChild(buildCheckboxToggle("opt_etsyUkVatOnFees", o.etsyUkVatLabel, o.etsyUkVatSub, pState.etsyUkVatOnFees));
         }
       } else if (plat === "fiverr") {
-        const row = mkEl("div", "field-row");
-        row.appendChild(buildSelectGroup("opt_fiverrWithdrawMethod", o.fiverrWithdrawLabel, [
+        container.appendChild(buildSelectGroup("opt_fiverrWithdrawMethod", o.fiverrWithdrawLabel, [
           ["none", o.fiverrWNone],
           ["bank_payoneer", o.fiverrWBank],
+          ["bank_payoneer_local", o.fiverrWBankLocal],
           ["revenue_card", o.fiverrWCard]
         ], pState.fiverrWithdrawMethod));
-        row.appendChild(buildNumberGroup("opt_fiverrOrdersPerBatch", o.fiverrBatchLabel, 1, 1, pState.fiverrOrdersPerBatch));
-        container.appendChild(row);
+        container.appendChild(buildNumberGroup("opt_fiverrOrdersPerBatch", o.fiverrBatchLabel, 1, 1, pState.fiverrOrdersPerBatch));
       } else if (plat === "stripe") {
         if (isUK) {
           container.appendChild(buildSelectGroup("opt_stripeUkCardTier", o.stripeUkTierLabel, [

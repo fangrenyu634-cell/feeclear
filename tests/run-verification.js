@@ -337,6 +337,35 @@ runCase(
   }
 );
 
+// TC-15: Fiverr local-currency bank transfers charge $3 once per withdrawal.
+runCase(
+  "TC-15",
+  "Fiverr local-currency bank transfer via Payoneer",
+  "$100 order, 1 or 5 orders per withdrawal, $100 net target with 5 orders",
+  "https://help.fiverr.com/hc/en-us/articles/14257019400465 — $3 per local-currency bank transfer, deducted before payout FX",
+  {
+    singlePayout: 77.00, feePerOrder: 0.60, batchedPayout: 79.40,
+    recommendedSalePrice: 125.75, verifiedNet: 100.00, singlePayoutCny: 512.82
+  },
+  () => {
+    const single = {
+      platform: "fiverr", sellerCountry: "US", saleCurrency: "USD", settlementCurrency: "USD", payoutCurrency: "USD",
+      salePrice: 100, fiverrWithdrawMethod: "bank_payoneer_local", fiverrOrdersPerBatch: 1, usdRates: fixedRates
+    };
+    const batch = { ...single, fiverrOrdersPerBatch: 5 };
+    const batched = Engine.evaluateOrder(batch);
+    const reverse = Engine.solveTargetPrice(batch, 100, "profit_payout");
+    return {
+      singlePayout: Engine.evaluateOrder(single).estimatedBankPayout,
+      feePerOrder: batched.withdrawalFeeInSettle,
+      batchedPayout: batched.estimatedBankPayout,
+      recommendedSalePrice: reverse.recommendedSalePrice,
+      verifiedNet: reverse.verifiedResult.estimatedOrderProfitPayout,
+      singlePayoutCny: Engine.evaluateOrder({ ...single, payoutCurrency: "CNY", externalFxSpreadPct: 0 }).estimatedBankPayout
+    };
+  }
+);
+
 // Security & Version Validation Checks
 {
   const xssAttempt = {
@@ -367,6 +396,15 @@ runCase(
   const legacyVer = Engine.validateSharePayload({ v: "2026.11.27-v2", p: "stripe" }, () => ({}));
   assert.strictEqual(legacyVer.ok, true);
   assert.strictEqual(legacyVer.versionStatus, "legacy_warning");
+
+  // Old Fiverr share links retain their method and fee, including the legacy Payoneer Account value.
+  for (const [method, fee] of [["none", 0], ["bank_payoneer", 1], ["bank_payoneer_local", 3], ["revenue_card", 3]]) {
+    const share = Engine.validateSharePayload({
+      v: Engine.RULE_VERSION, p: "fiverr", d: { salePrice: 100, fiverrWithdrawMethod: method, fiverrOrdersPerBatch: 1 }
+    });
+    assert.strictEqual(share.platformState.fiverrWithdrawMethod, method);
+    assert.strictEqual(Engine.evaluateOrder({ platform: share.platform, ...share.platformState }).withdrawalFeeInSettle, fee);
+  }
 
   // Static check: app.js must contain zero .innerHTML assignments
   const appJsSrc = fs.readFileSync(path.join(rootDir, "app.js"), "utf8");
