@@ -176,9 +176,9 @@ const PAGES = [
     altHreflang: "en-US",
     hubTitle: "UK PayPal Fee Calculator",
     hubDesc: "2.90% Commercial + £0.30 + EEA (1.29%) / ROW (1.99%) surcharges",
-    title: "UK PayPal Business Fee & Cross-Border Surcharge Calculator (2026) — FeeClear",
-    description: "Calculate UK PayPal merchant fees: 2.90% + £0.30 domestic commercial rate, 1.20% domestic guest card rate, +1.29% EEA cross-border fee, and +1.99% Rest-of-World surcharge.",
-    h1: "UK PayPal Business Fee & Payout Calculator (GBP)",
+    title: "PayPal Fees Calculator UK: 2.9% + 30p, Net Payout & Cross-Border Fees (2026) — FeeClear",
+    description: "PayPal Fees Calculator UK: on a £100 domestic sale, the fee is £3.20 and you receive £96.80. Rates: 2.90% + £0.30 domestic commercial rate, 1.20% domestic guest card rate, +1.29% EEA cross-border fee, and +1.99% Rest-of-World surcharge.",
+    h1: "PayPal Fees Calculator UK: Fees & Net Payout (GBP)",
     subtitle: "Verified against PayPal UK merchant schedules: 2.90% standard commercial, +1.29% EEA, +1.99% Rest-of-World cross-border surcharges, and currency-specific fixed fees.",
     config: {
       lang: "en", platform: "paypal", sellerCountry: "GB",
@@ -192,6 +192,33 @@ const PAGES = [
     ],
     formulaText: "UK PayPal Fee = (2.90% [+ 1.29% EEA or 1.99% ROW]) × Amount + Currency Fixed Fee (£0.30 GBP / €0.35 EUR / $0.30 USD)",
     exampleParams: { platform: "paypal", sellerCountry: "GB", saleCurrency: "GBP", settlementCurrency: "GBP", payoutCurrency: "GBP", salePrice: 100, itemCost: 0, paypalUkMethod: "commercial", paypalUkCrossBorder: "row", usdRates: buildRates },
+    anchorText: "UK domestic standard rate is 2.9% + £0.30 — on a £100 sale the fee is £3.20 and you receive £96.80. EEA buyers add 1.29% (fee £4.49, receive £95.51); rest-of-world buyers add 1.99% (fee £5.19, receive £94.81).",
+    exampleContext: "Rest-of-World cross-border example: the £100 sale incurs a £5.19 fee and pays out £94.81. By contrast, the UK domestic standard fee is £3.20 and the payout is £96.80.",
+    quickTable: {
+      title: "PayPal UK domestic fees for common amounts",
+      headers: ["Sale amount", "Fee", "You receive"],
+      rows: [
+        ["£10", "£0.59", "£9.41"],
+        ["£20", "£0.88", "£19.12"],
+        ["£50", "£1.75", "£48.25"],
+        ["£100", "£3.20", "£96.80"],
+        ["£200", "£6.10", "£193.90"],
+        ["£500", "£14.80", "£485.20"]
+      ],
+      note: "UK domestic standard rate: 2.9% + £0.30. Cross-border surcharges are additional."
+    },
+    extraFaqItems: [
+      { q: "How much does PayPal charge UK sellers?", a: "The UK domestic standard rate is 2.9% + £0.30. On £100, the fee is £3.20 and you receive £96.80." },
+      { q: "What is the PayPal fee on £100 in the UK?", a: "Domestic: £3.20 fee, £96.80 received. EEA: £4.49 fee, £95.51 received. Rest of world: £5.19 fee, £94.81 received." },
+      { q: "How much do I need to charge to receive £100 after PayPal fees?", a: "Charge about £103.30 at the UK domestic standard rate of 2.9% + £0.30." },
+      { q: "Does PayPal charge extra for international payments to the UK?", a: "Yes. EEA buyers add 1.29%; other markets add 1.99%. The fixed fee depends on the received currency: £0.30, €0.35 or $0.30." },
+      { q: "Is guest card checkout cheaper than PayPal checkout in the UK?", a: "Yes. Guest card checkout is 1.2% + £0.30. Buy Now Pay Later / Pay in 3 is 3.9% + £0.30; the buyer chooses it and the seller pays the fee." },
+      { q: "Can UK sellers get a lower PayPal rate?", a: "Apply for the tiered rate plan. Previous-month qualifying volume above £4,000 up to £8,000 is 2.4% + £0.30; above £8,000 is 2.1% + £0.30. Until approved, the standard 2.9% applies." }
+    ],
+    verifiedDateOverride: "2026-12-26",
+    lastmod: "2026-12-26",
+    extraRevisionLogs: [{ date: "2026-12-26", text: "Strengthened PayPal UK guidance with domestic and cross-border examples, a quick reference table, and seller FAQs." }],
+
     reverseExampleTarget: 100
   },
   {
@@ -404,7 +431,7 @@ function renderWorkedExampleAndMethodology(page) {
       </div>
 
       <div class="seo-prose-card">
-        <h2>2. Step-by-Step Worked Example (Engine v${esc(Engine.RULE_VERSION)})</h2>
+        <h2>2. Step-by-Step Worked Example (Engine v${esc(Engine.RULE_VERSION)})</h2>${page.exampleContext ? `\n      <p>${esc(page.exampleContext)}</p>` : ""}
         <p>
           Suppose you process an order with item price <strong>${esc(fmtCurr(page.exampleParams.salePrice, ex.saleCurrency))}</strong>
           ${page.exampleParams.shippingCharged ? ` plus shipping charged <strong>${esc(fmtCurr(page.exampleParams.shippingCharged, ex.saleCurrency))}</strong>` : ""}
@@ -496,6 +523,9 @@ PAGES.forEach((page) => {
     .replace(/<h1 id="page-heading">[\s\S]*?<\/h1>/, `<h1 id="page-heading">${esc(page.h1)}</h1>`)
     .replace(/<p id="page-subtitle">[\s\S]*?<\/p>/, `<p id="page-subtitle">${esc(page.subtitle)}</p>`);
 
+  if (page.anchorText) {
+    customizedCore = customizedCore.replace(/(<p id="page-subtitle">[\s\S]*?<\/p>)/, (_, subtitle) => `${subtitle}\n<p>${esc(page.anchorText)}</p>`);
+  }
   if (page.extraFaqItems && page.extraFaqItems.length > 0) {
     const extraFaqHtml = page.extraFaqItems.map((item) => `        <div class="faq-item">
           <h3>${esc(item.q)}</h3>
