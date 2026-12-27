@@ -70,9 +70,9 @@ const PAGES = [
     altHreflang: "en-US",
     hubTitle: "UK Etsy Fee Calculator",
     hubDesc: "4% + £0.20 payment + 0.48% UK Regulatory Fee + VAT option",
-    title: "UK Etsy Fee, Regulatory Fee & Profit Calculator (2026 Verified) — FeeClear",
-    description: "Calculate UK Etsy seller fees in GBP including 6.5% transaction fee, 4% + £0.20 Etsy Payments, 0.48% UK Regulatory Operating Fee, USD-to-GBP listing fee conversion, and net profit.",
-    h1: "UK Etsy Seller Fee & Profit Calculator (GBP)",
+    title: "Etsy Fee Calculator UK: 6.5% + 4% + 20p, Regulatory Fee & Profit (2026) — FeeClear",
+    description: "Etsy Fee Calculator UK: on a £100 order (no ads/VAT), total Etsy fees are about £11.33 and you keep £88.67. Includes $0.20 USD listing, 6.5% tx, 4% + £0.20 Etsy Payments, 0.48% UK Regulatory Fee, and optional 20% VAT on fees.",
+    h1: "Etsy Fee Calculator UK: Fees, Regulatory Fee & Profit (GBP)",
     subtitle: "Built specifically for United Kingdom Etsy sellers: includes 4% + £0.20 UK payment processing, 0.48% UK Regulatory Operating Fee, and optional 20% VAT on seller fees.",
     config: {
       lang: "en", platform: "etsy", sellerCountry: "GB",
@@ -86,6 +86,55 @@ const PAGES = [
       "When listing in USD/EUR while settling in GBP, applies Etsy's 2.5% currency conversion fee on Stage 1."
     ],
     formulaText: "Total UK Etsy Fees = ($0.20 USD in GBP) + 6.5% × Order + (4.0% × Order + £0.20) + 0.48% × Order [+ 20% VAT on fees if applicable]",
+    anchorText: "At 1 USD = 0.76 GBP ($0.20 listing ≈ £0.15), a £100 UK Etsy order with no Offsite Ads or VAT incurs £11.33 in Etsy fees (£88.67 payout before costs). With 20% VAT on fees it rises to £13.60 (£86.40 payout); with 15% Offsite Ads (no VAT) it reaches £26.33 (£73.67 payout).",
+    exampleContext: "Default £30 item + £5 delivery example (£35 order total, no ads/VAT): Etsy fees total £4.20, leaving a £30.80 bank payout and £17.30 net order profit after £10.00 item cost and £3.50 postage.",
+    quickTable: {
+      title: "Etsy UK fees for common order totals (no ads, no VAT)",
+      headers: ["Order total", "Est. Etsy fees", "Est. payout (before COGS)"],
+      rows: [
+        ["£10", "£1.45", "£8.55"],
+        ["£20", "£2.55", "£17.45"],
+        ["£30", "£3.64", "£26.36"],
+        ["£50", "£5.84", "£44.16"],
+        ["£100", "£11.33", "£88.67"],
+        ["£200", "£22.31", "£177.69"]
+      ],
+      note: "Assumes 1 listing ($0.20 USD converted at 0.76 GBP = £0.15), 6.5% transaction fee, 4.0% + £0.20 Etsy Payments, and 0.48% UK Regulatory Operating Fee. Excludes optional 20% VAT on fees, Offsite Ads (12%/15%, capped at $100 USD per order), and Stage-1 2.5% currency conversion. Schedule verified 2026-11-27."
+    },
+    extraFaqItems: [
+      {
+        q: "How much does Etsy charge UK sellers per sale?",
+        a: "UK Etsy sellers pay a $0.20 USD listing fee (converted to GBP), a 6.5% transaction fee on item plus delivery, 4.0% + £0.20 GBP Etsy Payments processing, and a 0.48% UK Regulatory Operating Fee. Offsite Ads (12% or 15%, capped at $100 USD) and 20% VAT on seller fees apply when relevant."
+      },
+      {
+        q: "What are the Etsy fees on a £100 order in the UK?",
+        a: "Without Offsite Ads or VAT (using £0.15 for the $0.20 USD listing fee), fees total £11.33 (£0.15 + £6.50 + £4.20 + £0.48) and you receive £88.67 before product and postage costs. Adding 20% VAT on fees raises total fees to £13.60 (£86.40 payout)."
+      },
+      {
+        q: "What is the 0.48% UK Regulatory Operating Fee on Etsy?",
+        a: "It is an additional percentage fee Etsy applies to UK sellers on top of the 6.5% transaction fee and 4.0% + £0.20 payment processing fee to cover local regulatory and compliance costs. This calculator includes it automatically when Seller Country is set to UK."
+      },
+      {
+        q: "How much should I charge on Etsy UK to keep £100 before costs?",
+        a: "With one listing, no delivery charged separately, no Offsite Ads, and no VAT on fees (at 1 USD = 0.76 GBP), charge about £112.73 to receive £100.00 after Etsy fees. Use the reverse solver above to include your exact item cost, postage, ads tier, or VAT."
+      },
+      {
+        q: "Does Etsy UK charge Offsite Ads fees on UK orders?",
+        a: "Yes. If an order is attributed to an Etsy Offsite Ad, the fee is 15% for shops under $10,000 USD/year (optional) or 12% for shops at or above $10,000 USD/year (mandatory), capped at $100 USD per attributed order. On a £100 order without VAT, 15% Offsite Ads adds £15.00 in fees."
+      },
+      {
+        q: "When does Etsy UK's 2.5% currency conversion fee apply?",
+        a: "It applies when your listing currency differs from your Etsy Payments account currency (for example listing in USD or EUR while settling into a GBP bank account). In FeeClear, set Sale Currency and Settlement Currency separately to model that Stage-1 2.5% fee."
+      }
+    ],
+    verifiedDateOverride: "2026-11-27",
+    lastmod: "2026-12-27",
+    extraRevisionLogs: [
+      {
+        date: "2026-12-27",
+        text: "Strengthened Etsy UK page copy, added £100 and £35 worked anchors, common-price quick-reference table, and 6 UK-specific FAQs. No fee values or calculation changes."
+      }
+    ],
     exampleParams: { platform: "etsy", sellerCountry: "GB", saleCurrency: "GBP", settlementCurrency: "GBP", payoutCurrency: "GBP", salePrice: 30, shippingCharged: 5, itemCost: 10, shippingCost: 3.50, etsyOffsiteTier: "none", usdRates: buildRates },
     reverseExampleTarget: 50
   },
