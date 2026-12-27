@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UK Stripe Fee Calculator: Domestic, Premium, EEA &amp; International Cards (2026) — FeeClear</title>
-  <meta name="description" content="Calculate Stripe UK card processing fees across 1.5% + £0.20 standard UK cards, 2.8% + £0.20 UK Premium/Commercial cards, 2.5% + £0.20 EEA cards, and 3.15% + £0.20 international cards." />
+  <title>Stripe Fee Calculator UK: 1.5% + 20p, Card Tiers &amp; Net Payout (2026) — FeeClear</title>
+  <meta name="description" content="Stripe Fee Calculator UK: on a £100 standard UK card sale, the fee is £1.70 and you receive £98.30. Compare 1.5% standard UK, 2.8% premium UK, 2.5% EEA, and 3.15% international card tiers plus £0.20." />
   <link rel="canonical" href="https://feeclear.pages.dev/en-gb/stripe-fee-calculator/" />
   <link rel="alternate" hreflang="en-GB" href="https://feeclear.pages.dev/en-gb/stripe-fee-calculator/" />
   <link rel="alternate" hreflang="en-US" href="https://feeclear.pages.dev/en-us/stripe-fee-calculator/" />
   <link rel="alternate" hreflang="x-default" href="https://feeclear.pages.dev/en-us/stripe-fee-calculator/" />
-  <meta property="og:title" content="UK Stripe Fee Calculator: Domestic, Premium, EEA &amp; International Cards (2026) — FeeClear" />
-  <meta property="og:description" content="Calculate Stripe UK card processing fees across 1.5% + £0.20 standard UK cards, 2.8% + £0.20 UK Premium/Commercial cards, 2.5% + £0.20 EEA cards, and 3.15% + £0.20 international cards." />
+  <meta property="og:title" content="Stripe Fee Calculator UK: 1.5% + 20p, Card Tiers &amp; Net Payout (2026) — FeeClear" />
+  <meta property="og:description" content="Stripe Fee Calculator UK: on a £100 standard UK card sale, the fee is £1.70 and you receive £98.30. Compare 1.5% standard UK, 2.8% premium UK, 2.5% EEA, and 3.15% international card tiers plus £0.20." />
   <meta property="og:url" content="https://feeclear.pages.dev/en-gb/stripe-fee-calculator/" />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="../../styles.css" />
@@ -59,8 +59,9 @@
 
     <section class="hero">
       <div class="pill" data-i18n="heroPill">Verified US &amp; UK Rules · Two-Stage FX · Split Payout vs. Profit</div>
-      <h1 id="page-heading">UK Stripe Card Fee &amp; Reverse Payout Calculator (GBP)</h1>
+      <h1 id="page-heading">Stripe Fee Calculator UK: Fees &amp; Net Payout (GBP)</h1>
       <p id="page-subtitle">Verified against Stripe UK official pricing: 1.5% Standard UK, 2.8% Premium UK, 2.5% EEA, and 3.15% non-EEA International cards + £0.20 (with £0.30 minimum charge).</p>
+<p>Standard UK consumer cards cost 1.5% + £0.20 — on a £100 sale the fee is £1.70 and you receive £98.30. Premium/commercial UK cards are 2.8% + £0.20 (£3.00 fee, £97.00 net), EEA cards are 2.5% + £0.20 (£2.70 fee, £97.30 net), and non-EEA international cards are 3.15% + £0.20 (£3.35 fee, £96.65 net).</p>
     </section>
 
     <!-- Rule Version Compatibility Warning Banner -->
@@ -520,6 +521,30 @@
           <h3 data-i18n="faq3Q">Privacy &amp; Third-Party Requests</h3>
           <p data-i18n="faq3A">Your prices, costs, and saved scenarios stay locally in your browser. Live FX requests connect directly to public exchange-rate endpoints.</p>
         </div>
+        <div class="faq-item">
+          <h3>How much does Stripe charge UK sellers?</h3>
+          <p>Stripe UK charges 1.5% + £0.20 for standard UK consumer cards, 2.8% + £0.20 for premium/commercial UK cards, 2.5% + £0.20 for EEA cards, and 3.15% + £0.20 for non-EEA international cards. Currency conversion adds +2.0% when charging in a non-GBP currency.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the Stripe UK fee on a £100 payment?</h3>
+          <p>Standard UK card: £1.70 fee, £98.30 received. EEA card: £2.70 fee, £97.30 received. Premium/commercial UK card: £3.00 fee, £97.00 received. Non-EEA international card: £3.35 fee, £96.65 received.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How much should I charge to receive £100 after Stripe UK fees?</h3>
+          <p>At the standard UK rate (1.5% + £0.20), charge £101.73 to net £100.00. For EEA cards charge £102.77, for premium UK cards charge £103.09, and for non-EEA international cards charge £103.46. The reverse solver handles exact rounding for any currency or cost setting.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is Stripe UK&#39;s currency conversion fee?</h3>
+          <p>When you charge a customer in a currency different from your GBP settlement balance (for example USD or EUR), Stripe UK adds a 2.0% currency conversion fee on top of the applicable card processing tier.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the minimum charge amount for Stripe UK in GBP?</h3>
+          <p>Stripe enforces an official £0.30 GBP minimum settlement charge. Even though the fee-only mathematical break-even on zero-cost GBP payments is £0.20, any executable non-zero Stripe UK card charge must be at least £0.30.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does this calculator include Stripe Billing or Enterprise IC+ pricing?</h3>
+          <p>No. It models Stripe UK standard published online card rates from stripe.com/gb/pricing. Add-on products such as Stripe Billing/Invoicing percentages or custom Interchange++ enterprise agreements should be modeled using Custom mode.</p>
+        </div>
       </div>
     </section>
     
@@ -534,10 +559,32 @@
         </ul>
         <h3>Verified Calculation Formula</h3>
         <div class="formula-box">Stripe UK Fee = Tier% × Charge + £0.20 GBP (+ 2.0% FX if non-GBP charge)  |  Minimum Executable Charge = £0.30 GBP</div>
+        <h3>Stripe UK standard domestic card fees for common amounts</h3>
+        <div class="table-scroll-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Sale amount</th>
+                <th>Fee (1.5% + £0.20)</th>
+                <th>You receive</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>£10</strong></td><td>£0.35</td><td>£9.65</td></tr>
+              <tr><td><strong>£20</strong></td><td>£0.50</td><td>£19.50</td></tr>
+              <tr><td><strong>£50</strong></td><td>£0.95</td><td>£49.05</td></tr>
+              <tr><td><strong>£100</strong></td><td>£1.70</td><td>£98.30</td></tr>
+              <tr><td><strong>£200</strong></td><td>£3.20</td><td>£196.80</td></tr>
+              <tr><td><strong>£500</strong></td><td>£7.70</td><td>£492.30</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-top:8px;">UK standard consumer card rate: 1.5% + £0.20. Premium/commercial UK (2.8%), EEA (2.5%), non-EEA international (3.15%), and currency conversion (+2.0%) are higher. Schedule verified 2026-11-27 against stripe.com/gb/pricing.</p>
       </div>
 
       <div class="seo-prose-card">
         <h2>2. Step-by-Step Worked Example (Engine v2026.12.15-v2.3)</h2>
+      <p>Non-EEA international card example: a £100.00 charge incurs a £3.35 fee (3.15% + £0.20) for a £96.65 payout before operating costs. On a standard UK card, the fee is £1.70 and the payout is £98.30.</p>
         <p>
           Suppose you process an order with item price <strong>£100.00 GBP</strong>
           
@@ -566,6 +613,7 @@
         </ul>
         <h3>Revision Log</h3>
         <ul>
+          <li><strong>2026-12-27:</strong> Strengthened Stripe UK page copy, added £100 tier anchor, standard domestic quick-reference table, and 6 UK-specific FAQs. No fee values or calculation changes.</li>
           <li><strong>2026-12-15 (v2.3):</strong> Added Payhip per-order fee calculator and interactive Free ($0 + 5%) vs. Plus ($29 + 2%) vs. Pro ($99 + 0%) monthly plan break-even solver ($966.67/mo and $3,500/mo thresholds).</li>
           <li><strong>2026-11-27 (v2.2):</strong> Added Stripe settlement-currency minimum charge floor ($0.50 USD / £0.30 GBP), verified UK Stripe card tiers (2.8% Premium UK, 3.15% Intl), two-stage settlement FX, and 3-stage bank payout vs. order profit split.</li>
         </ul>
@@ -630,7 +678,7 @@
     </p>
   </footer>
 
-  <script>window.FEECLEAR_PAGE_CONFIG = {"lang":"en","platform":"stripe","sellerCountry":"GB","saleCurrency":"GBP","settlementCurrency":"GBP","payoutCurrency":"GBP","defaults":{"salePrice":100,"itemCost":0,"stripeUkCardTier":"domestic_std","reverseTarget":100},"pageSlug":"en-gb/stripe-fee-calculator","lockInitialHeading":true,"heading":"UK Stripe Card Fee & Reverse Payout Calculator (GBP)","subtitle":"Verified against Stripe UK official pricing: 1.5% Standard UK, 2.8% Premium UK, 2.5% EEA, and 3.15% non-EEA International cards + £0.20 (with £0.30 minimum charge)."};</script>
+  <script>window.FEECLEAR_PAGE_CONFIG = {"lang":"en","platform":"stripe","sellerCountry":"GB","saleCurrency":"GBP","settlementCurrency":"GBP","payoutCurrency":"GBP","defaults":{"salePrice":100,"itemCost":0,"stripeUkCardTier":"domestic_std","reverseTarget":100},"pageSlug":"en-gb/stripe-fee-calculator","lockInitialHeading":true,"heading":"Stripe Fee Calculator UK: Fees & Net Payout (GBP)","subtitle":"Verified against Stripe UK official pricing: 1.5% Standard UK, 2.8% Premium UK, 2.5% EEA, and 3.15% non-EEA International cards + £0.20 (with £0.30 minimum charge)."};</script>
   <script src="../../fees-engine.js"></script>
   <script src="../../i18n.js"></script>
   <script src="../../app.js"></script>
