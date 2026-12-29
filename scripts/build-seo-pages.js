@@ -416,9 +416,9 @@ const PAGES = [
     altHreflang: null,
     hubTitle: "Gumroad Fee Calculator",
     hubDesc: "10%+$0.50 Direct vs 5% High-Volume vs 30% Discover marketplace",
-    title: "Gumroad Creator Fee Calculator: Direct Link vs. 30% Discover (2026) — FeeClear",
-    description: "Compare Gumroad direct sales fees (10% + $0.50 or 5% + $0.50 over $20k/mo plus 2.9% + $0.30 card processing) against 30% all-in Gumroad Discover marketplace sales.",
-    h1: "Gumroad Creator Fee & Net Payout Calculator",
+    title: "Gumroad Fee Calculator: 10% + 50¢ vs 30% Discover, Net Payout (2026) — FeeClear",
+    description: "Gumroad Fee Calculator: on a $100 direct-link card sale, total fees are $13.70 and you keep $86.30 (10% + $0.50 plus 2.9% + $0.30). Discover sales cost a flat 30% ($30.00 fee, $70.00 kept); high-volume direct sales (≥$20k/mo) drop to $8.70 ($91.30 kept).",
+    h1: "Gumroad Fee Calculator — Direct Link vs. 30% Discover",
     subtitle: "Compare Direct Link sales (10% + $0.50 or 5% ≥$20k/mo + card/PayPal processor fees) vs. 30% all-in Gumroad Discover sales.",
     config: {
       lang: "en", platform: "gumroad", sellerCountry: "US",
@@ -431,6 +431,55 @@ const PAGES = [
       "Models Gumroad Discover marketplace sales at 30% flat all-in (which includes payment processing)."
     ],
     formulaText: "Direct Card Sale Fee = (10% or 5% × Price + $0.50) + (2.9% × Price + $0.30)  |  Discover Marketplace Fee = 30% × Price (all-in)",
+    anchorText: "On a $100 direct-link card sale, Gumroad takes 10% + $0.50 and card processing adds 2.9% + $0.30 — total fees $13.70, you keep $86.30. A Discover sale costs a flat 30% ($30.00, you keep $70.00). After $20,000 in paid sales in a calendar month, new direct sales drop to 5% + $0.50 (total $8.70 on $100, you keep $91.30).",
+    exampleContext: "Direct-link card vs. Discover comparison on $50: the direct-link card example below deducts $7.25 and leaves $42.75 (reverse price to net $50 via direct-link card is $58.32). On a 30% Discover sale of $50, the flat fee is $15.00 and you keep $35.00.",
+    quickTable: {
+      title: "Gumroad fees for common sale prices (Direct card vs. Discover)",
+      headers: ["Sale price", "Direct card fee / keep (12.9% + $0.80)", "Discover fee / keep (30% all-in)"],
+      rows: [
+        ["$10", "$2.09 / $7.91", "$3.00 / $7.00"],
+        ["$20", "$3.38 / $16.62", "$6.00 / $14.00"],
+        ["$50", "$7.25 / $42.75", "$15.00 / $35.00"],
+        ["$100", "$13.70 / $86.30", "$30.00 / $70.00"],
+        ["$200", "$26.60 / $173.40", "$60.00 / $140.00"],
+        ["$500", "$65.30 / $434.70", "$150.00 / $350.00"]
+      ],
+      note: "Direct-link figures assume standard card processing (2.9% + $0.30); PayPal checkout, payout, and currency conversion fees are separate. Discover's flat 30% fee includes payment processing. Verified 2026-12-29 against Gumroad pricing and help center documentation."
+    },
+    extraFaqItems: [
+      {
+        q: "How much does Gumroad take from a $100 sale?",
+        a: "On a $100 direct-link card sale, total fees are $13.70 ($10.50 Gumroad fee + $3.20 card processing) and you keep $86.30. On a $100 Discover sale, the flat 30% fee is $30.00 and you keep $70.00."
+      },
+      {
+        q: "Is Gumroad's fee just 10%?",
+        a: "No. Direct-link sales charge 10% + $0.50 for Gumroad plus payment processing fees separately. With standard card processing (2.9% + $0.30), the combined direct-link card fee is 12.9% + $0.80 per sale."
+      },
+      {
+        q: "How much do I need to charge to keep $100 after Gumroad fees?",
+        a: "On a direct-link card sale, charge about $115.73 to keep $100.00 after fees (before payout or FX costs). On a 30% Discover sale, charge about $142.86 to keep $100.00."
+      },
+      {
+        q: "When is Discover cheaper than a direct sale?",
+        a: "Discover's 30% flat rate is cheaper only below about $4.68 because direct-link sales carry $0.80 in fixed fees; at $5.00, the direct-link card fee ($1.45) is already lower than Discover ($1.50). Note that Discover applies only to new customers who discover your product via Gumroad Discover — it is not a rate you can freely toggle for existing traffic."
+      },
+      {
+        q: "How does the 5% high-volume rate work?",
+        a: "Once your paid sales reach $20,000 in a calendar month, new direct-link sales automatically drop to a 5% + $0.50 Gumroad fee, with payment processing still charged separately. The counter resets on the 1st of the next month. On a $100 direct-link card sale at this tier, total fees are $8.70 and you keep $91.30."
+      },
+      {
+        q: "Does Gumroad charge a monthly fee or handle sales tax?",
+        a: "No monthly fee is charged. Gumroad acts as Merchant of Record, collecting and remitting global sales tax and VAT on eligible transactions; payout and currency conversion fees are separate from the headline fee examples above."
+      }
+    ],
+    verifiedDateOverride: "2026-12-29",
+    lastmod: "2026-12-29",
+    extraRevisionLogs: [
+      {
+        date: "2026-12-29",
+        text: "Updated page title to target Gumroad Fee Calculator, added $100 anchor summary, Direct card vs. Discover quick-reference table, $50 Discover comparison note (and labeled $58.32 reverse check as direct-link card), and 6 Gumroad-specific FAQs. Re-verified rates on 2026-12-29; no fee values or calculation changes."
+      }
+    ],
     exampleParams: { platform: "gumroad", sellerCountry: "US", saleCurrency: "USD", settlementCurrency: "USD", payoutCurrency: "USD", salePrice: 50, itemCost: 0, gumroadMode: "direct_stripe", gumroadHighVolume: false, usdRates: buildRates },
     reverseExampleTarget: 50
   },
