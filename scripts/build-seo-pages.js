@@ -470,11 +470,23 @@ const PAGES = [
       {
         q: "Does Gumroad charge a monthly fee or handle sales tax?",
         a: "No monthly fee is charged. Gumroad acts as Merchant of Record, collecting and remitting global sales tax and VAT on eligible transactions; payout and currency conversion fees are separate from the headline fee examples above."
+      },
+      {
+        q: "Does Gumroad deduct VAT from my earnings? What changes on February 1, 2027?",
+        a: "Starting February 1, 2027 (2027-02-01), for new orders from buyers outside the US and Canada, any VAT or GST collected by Gumroad is included in your listed price and deducted from your earnings, and Gumroad calculates its fee on the amount remaining after tax. For buyers in the US and Canada, sales tax continues to be paid by the buyer on top of your listed price; orders placed before February 1, 2027 (including memberships that continue to renew) also remain under the previous rule where the buyer pays tax on top of the listed price. In Gumroad's official example of a $10 direct-link card sale to a UK buyer, you keep $7.91 at 0% VAT (when eligible for the reduced e-publication VAT setting) versus $6.46 at 20% VAT. This calculator and the quick-reference table on this page currently compute under the existing rule (tax paid on top of the listed price); a tax-inclusive listed-price option will be added in a future update.",
+        links: [
+          { label: "Gumroad's fees (Help Center)", url: "https://gumroad.com/help/article/66-gumroads-fees" },
+          { label: "Dealing with VAT on Gumroad (Help Center)", url: "https://gumroad.com/help/article/10-dealing-with-vat" }
+        ]
       }
     ],
     verifiedDateOverride: "2026-12-29",
-    lastmod: "2026-12-29",
+    lastmod: "2026-12-30",
     extraRevisionLogs: [
+      {
+        date: "2026-12-30",
+        text: "Added FAQ documenting Gumroad's VAT/GST rule change effective 2027-02-01 (including the official $10 UK $7.91 vs. $6.46 example and Help Center sources). No fee values or calculation logic changed."
+      },
       {
         date: "2026-12-29",
         text: "Updated page title to target Gumroad Fee Calculator, added $100 anchor summary, Direct card vs. Discover quick-reference table, $50 Discover comparison note (and labeled $58.32 reverse check as direct-link card), and 6 Gumroad-specific FAQs. Re-verified rates on 2026-12-29; no fee values or calculation changes."
@@ -674,10 +686,15 @@ PAGES.forEach((page) => {
     customizedCore = customizedCore.replace(/(<p id="page-subtitle">[\s\S]*?<\/p>)/, (_, subtitle) => `${subtitle}\n<p>${esc(page.anchorText)}</p>`);
   }
   if (page.extraFaqItems && page.extraFaqItems.length > 0) {
-    const extraFaqHtml = page.extraFaqItems.map((item) => `        <div class="faq-item">
+    const extraFaqHtml = page.extraFaqItems.map((item) => {
+      const linksHtml = (item.links && item.links.length > 0)
+        ? ` Official sources: ${item.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join(" · ")}.`
+        : "";
+      return `        <div class="faq-item">
           <h3>${esc(item.q)}</h3>
-          <p>${esc(item.a)}</p>
-        </div>`).join("\n");
+          <p>${esc(item.a)}${linksHtml}</p>
+        </div>`;
+    }).join("\n");
     customizedCore = customizedCore.replace(
       /(<div class="seo-card" id="faq">[\s\S]*?)(      <\/div>\s*<\/section>)/,
       (_, p1, p2) => `${p1}${extraFaqHtml}\n${p2}`
