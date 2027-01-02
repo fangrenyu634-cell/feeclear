@@ -147,9 +147,9 @@ const PAGES = [
     hubTitle: "US Stripe Fee Calculator",
     hubDesc: "2.9% + $0.30 card, +1.5% Intl, $0.50 USD min charge & reverse invoice",
     title: "Stripe Fee Calculator (US): 2.9% + 30¢, Reverse Invoice & Net Payout (2027) — FeeClear",
-    description: "Stripe Fee Calculator (US): on a $100 domestic card charge, the fee is $3.20 and you keep $96.80 (2.9% + $0.30). Invoice $103.30 to net $100. Includes +1.5% international cards, +1.0% FX, and the $0.50 minimum charge.",
+    description: "Stripe Fee Calculator (US): on a $100 domestic card charge, the fee is $3.20 and you keep $96.80 (2.9% + $0.30). Charge $103.30 to net $100 (excl. Stripe Invoicing/Billing). Covers +1.5% intl cards and +1.0% FX when conversion is required.",
     h1: "Stripe Fee Calculator (US): 2.9% + 30¢ & Reverse Invoice",
-    subtitle: "Calculate Stripe US standard online card fees (2.9% + $0.30), +1.5% international card surcharges, +1.0% currency conversion, and the exact invoice amount to net your target.",
+    subtitle: "Calculate Stripe US standard online card fees (2.9% + $0.30), +1.5% international card surcharges, +1.0% currency conversion when conversion is required, and the exact charge amount to net your target (excluding Stripe Invoicing/Billing).",
     config: {
       lang: "en", platform: "stripe", sellerCountry: "US",
       saleCurrency: "USD", settlementCurrency: "USD", payoutCurrency: "USD",
@@ -162,7 +162,7 @@ const PAGES = [
       "Excludes Stripe Billing/Invoicing SaaS add-on percentages (e.g., 0.4%–0.7%) and custom Enterprise IC+ agreements."
     ],
     formulaText: "Stripe US Fee = (2.9% [+ 1.5% Intl] [+ 1.0% FX]) × Charge + $0.30 USD  |  Reverse Invoice to Net N = (N + $0.30) / (1 - Rate), subject to Charge ≥ $0.50 USD",
-    anchorText: "On a $100 US domestic card payment, Stripe takes 2.9% + $0.30 — a $3.20 fee, leaving you $96.80 (invoice $103.30 to net $100.00). Non-US international cards add 1.5% ($4.70 fee, $95.30 kept), and currency conversion adds another 1.0% (5.4% + $0.30 combined).",
+    anchorText: "On a $100 US domestic card payment, Stripe takes 2.9% + $0.30 — a $3.20 fee, leaving you $96.80. Charge $103.30 to net $100 after standard US domestic card processing (excluding Stripe Invoicing and Billing). Non-US international cards add 1.5% ($4.70 fee, $95.30 kept), and currency conversion adds another 1.0% only when conversion is actually required (5.4% + $0.30 combined).",
     exampleContext: "Worked profit vs. payout example: on a $120.00 domestic US card charge with $20.00 in separate operating costs, Stripe deducts $3.78 (leaving $116.22 bank payout and $96.22 order profit). On a $100.00 charge with zero operating costs, the domestic fee is $3.20 and you keep $96.80.",
     quickTable: {
       title: "Stripe US card fees for common amounts (Domestic vs. International)",
@@ -181,7 +181,7 @@ const PAGES = [
     extraFaqItems: [
       {
         q: "How much does Stripe charge in the US?",
-        a: "Stripe US charges 2.9% + $0.30 per successful domestic online card transaction. International cards issued outside the US add 1.5% (4.4% + $0.30), and currency conversion adds another 1.0% when charging in a non-USD currency (5.4% + $0.30 combined)."
+        a: "Stripe US charges 2.9% + $0.30 per successful domestic online card transaction (excluding add-ons like Stripe Invoicing or Billing). International cards issued outside the US add 1.5% (4.4% + $0.30), and the 1.0% currency conversion fee applies only when currency conversion is actually required (5.4% + $0.30 combined)."
       },
       {
         q: "What is the Stripe fee on $100?",
@@ -189,11 +189,11 @@ const PAGES = [
       },
       {
         q: "How much should I charge to receive $100 after Stripe fees?",
-        a: "For a US domestic card (2.9% + $0.30), invoice $103.30 to keep $100.00 after fees ($103.30 minus the $3.30 fee = $100.00). For a non-US international card (4.4% + $0.30), invoice $104.92 to keep $100.00. Use the reverse solver on this page to include item costs or FX fees."
+        a: "Charge $103.30 to net $100.00 after standard US domestic card processing (2.9% + $0.30 = $3.30 fee), excluding Stripe Invoicing (which adds 0.4% or 0.5%) and Stripe Billing. For a non-US international card billed in USD (4.4% + $0.30), charge $104.92 to net $100.00. Use the reverse solver on this page to include item costs or currency conversion when required."
       },
       {
         q: "Why does Stripe charge 4.4% or 5.4% on some US payments?",
-        a: "Stripe stacks two cross-border add-ons on top of the 2.9% + $0.30 base rate: +1.5% when the customer pays with a card issued outside the US (making 4.4% + $0.30), and an extra +1.0% if Stripe converts a non-USD charge currency into your USD settlement balance (making 5.4% + $0.30)."
+        a: "Stripe stacks two cross-border add-ons on top of the 2.9% + $0.30 base rate: +1.5% when the customer pays with a card issued outside the US (making 4.4% + $0.30), and an extra +1.0% only when currency conversion is required (converting a non-USD charge currency into your USD settlement balance, making 5.4% + $0.30)."
       },
       {
         q: "What is the minimum charge amount on Stripe US?",
@@ -201,7 +201,7 @@ const PAGES = [
       },
       {
         q: "Does this calculator include Stripe Invoicing, Billing, or custom Enterprise IC+ fees?",
-        a: "No. It models Stripe US standard published online card rates (2.9% + $0.30 plus international and FX add-ons). Optional add-ons such as Stripe Billing/Invoicing percentages (typically 0.4%–0.7%) or custom Interchange++ contracts can be modeled by switching to Custom mode."
+        a: "No. It models Stripe US standard published online card rates (2.9% + $0.30, plus +1.5% for international cards and +1.0% only when currency conversion is required). Optional add-ons such as Stripe Invoicing (0.4% or 0.5%), Stripe Billing percentages, or custom Interchange++ contracts are excluded and can be modeled by switching to Custom mode."
       }
     ],
     verifiedDateOverride: "2026-11-27",
@@ -209,7 +209,7 @@ const PAGES = [
     extraRevisionLogs: [
       {
         date: "2027-01-02",
-        text: "Updated page title to target Stripe Fee Calculator (US), added $100 domestic vs. international anchor summary, common-amount fee table, and 6 US-specific FAQs. No fee values or calculation logic changed."
+        text: "Updated page title to target Stripe Fee Calculator (US), added $100 domestic vs. international anchor summary (clarifying $103.30 applies to standard card processing excluding Stripe Invoicing/Billing and +1.0% FX applies only when conversion is required), common-amount fee table, and 6 US-specific FAQs. No fee values or calculation logic changed."
       }
     ],
     exampleParams: { platform: "stripe", sellerCountry: "US", saleCurrency: "USD", settlementCurrency: "USD", payoutCurrency: "USD", salePrice: 120, itemCost: 20, stripeUsIntlCard: false, usdRates: buildRates },
